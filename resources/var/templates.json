@@ -1,0 +1,132 @@
+{
+    "mail": [
+        {
+            "name": "Reset Password Verification",
+            "subject": "Reset Password Verification",
+            "code": "reset-password-verification",
+            "variables": ["NAME", "CODE", "TOKEN_LIFETIME"],
+            "content": "<p>Hi ##NAME##,</p><p>You are receiving this email because we received a password reset request for your account.</p><p>Your password reset code is ##CODE##. This code is valid for next ##TOKEN_LIFETIME## minutes.</p><p>If you did not request a password reset, no further action is required.</p><p>Thank you!</p>"
+        },
+        {
+            "name": "Email Change Verification",
+            "subject": "Email Change Verification",
+            "code": "email-change-verification",
+            "variables": [
+                "NAME",
+                "CODE",
+                "TOKEN_LIFETIME",
+                "OLD_EMAIL",
+                "NEW_EMAIL"
+            ],
+            "content": "<p>Hi ##NAME##,</p><p>We have recevied email change request from you!</p><p>Your one time verification code is ##CODE##.</p><p>This code is valid for ##TOKEN_LIFETIME## minutes.</p><p>If you haven't requested for email change, please ignore this email.</p><p>Thank you!</p>"
+        },
+        {
+            "name": "Reset Password Alert",
+            "subject": "Reset Password Alert",
+            "code": "reset-password-alert",
+            "variables": ["NAME", "URL"],
+            "content": "<p>Hi ##NAME##,</p><p>Your password has been reset successfully!</p><p>Click on the below link to continue login.</p>[Login Now](##URL##)<p>If you haven't changed your password, please contact administrator.</p><p>Thank you!</p>"
+        },
+        {
+            "name": "OTP",
+            "subject": "OTP",
+            "code": "otp",
+            "variables": ["NAME", "CODE", "TOKEN_LIFETIME"],
+            "content": "<p>Hi ##NAME##,</p><p>Your one time password is: ##CODE##</p><p>This code is valid for the next ##TOKEN_LIFETIME## minutes!</p><p>Do not share this code with anyone else.</p><p>Thank you!</p>"
+        },
+        {
+            "name": "Two Factor Security",
+            "subject": "Two Factor Security",
+            "code": "two-factor-security",
+            "variables": ["NAME", "CODE", "TOKEN_LIFETIME"],
+            "content": "<p>Hi ##NAME##,</p><p>Your one time two factor security code is: ##CODE##</p><p>This code is valid for the next ##TOKEN_LIFETIME## minutes!</p><p>Do not share this code with anyone else.</p><p>Thank you!</p>"
+        },
+        {
+            "name": "Email Verification",
+            "subject": "Email Verification",
+            "code": "user-email-verification",
+            "variables": ["NAME", "URL"],
+            "content": "<p>Hi ##NAME##,</p><p>Thank you for registering an account with us.</p><p>Click on the below link to verify your account.</p>[Verify my Email](##URL##)<p>If you haven't registered with us, please ignore this email.</p><p>Thank you!</p>"
+        },
+        {
+            "name": "Username Change Verification",
+            "subject": "Username Change Verification",
+            "code": "username-change-verification",
+            "variables": [
+                "NAME",
+                "CODE",
+                "TOKEN_LIFETIME",
+                "OLD_USERNAME",
+                "NEW_USERNAME"
+            ],
+            "content": "<p>Hi ##NAME##,</p><p>We have recevied username change request from you!</p><p>Your one time verification code is ##CODE##</p><p>This code is valid for the next ##TOKEN_LIFETIME## minutes!</p><p>If you haven't requested for username change, please ignore this email.</p><p>Thank you!</p>"
+        },
+        {
+            "name": "Account Registered",
+            "subject": "Account Registered",
+            "code": "account-registered",
+            "variables": ["NAME", "URL"],
+            "content": "<p>Hi ##NAME##,</p><p>Thank you for registering an account with us.</p><p>Click on the below link to login.</p>[Login Now](##URL##)<p>If you haven't registered with us, please ignore this email.</p><p>Thank you!</p>"
+        },
+        {
+            "name": "User Newsletter Subscription",
+            "subject": "Newsletter Subscription | ##APP_NAME##",
+            "code": "user-newsletter-subscription",
+            "variables": [],
+            "content": "<p>Hello,</p><p>Thanks for your subscription.</p><p>You will receive all our updates in your email Id!</p>"
+        },
+        {
+            "name": "Activate Account",
+            "subject": "Activate Account | ##APP_NAME##",
+            "code": "activate-account",
+            "variables": ["NAME", "URL", "ACTIVATION_TOKEN"],
+            "content": "<p>Hi ##NAME##,</p><p>Thank you for registering an account with us.</p><p>Your activation token is: ##ACTIVATION_TOKEN##</p><p>Click on the below link to start setting up your account!</p>[Setup Account](##URL##)<p>If you face any issue, please contact administrator.</p><p>Thank you!</p>"
+        },
+        {
+            "name": "Account Activated",
+            "subject": "Account Activated | ##APP_NAME##",
+            "code": "account-activated",
+            "variables": ["NAME", "URL"],
+            "content": "<p>Hi ##NAME##,</p><p>Your account has been activated successfully.</p><p>Login using below link to start setting up your application!</p>[Login Now](##URL##)<p>If you face any issue, please contact administrator.</p><p>Thank you!</p>"
+        }
+    ],
+    "sms": [
+        {
+            "name": "Test SMS Notification",
+            "subject": "Test SMS Notification",
+            "code": "test-sms-notification",
+            "variables": ["NAME"],
+            "content": "Hi ##NAME##, This is a test sms notification."
+        },
+        {
+            "name": "SMS Broadcast",
+            "subject": "SMS Broadcast",
+            "code": "sms-broadcast",
+            "variables": ["CONTENT"],
+            "content": "##CONTENT##"
+        },
+        {
+            "name": "OTP",
+            "subject": "OTP",
+            "code": "otp",
+            "variables": ["NAME", "CODE", "TOKEN_LIFETIME"],
+            "content": "Your one time password is ##CODE## valid for ##TOKEN_LIFETIME## minutes. Do not share this code with anyone else."
+        }
+    ],
+    "push": [
+        {
+            "name": "Test Push Notification",
+            "subject": "Test Push Notification",
+            "code": "test-push-notification",
+            "variables": ["NAME"],
+            "content": "This is a test push notification for ##NAME##"
+        },
+        {
+            "name": "Test App Notification",
+            "subject": "Test App Notification",
+            "code": "test-app-notification",
+            "variables": ["NAME"],
+            "content": "Hi ##NAME##, This is a test app notification for you."
+        }
+    ]
+}

@@ -1,0 +1,64 @@
+<template>
+    <div
+        class="dark:bg-dark-body relative flex min-h-screen flex-col justify-center overflow-hidden bg-gray-50 py-6 sm:py-12"
+        :style="
+            guestBackgroundLayout == 'image_background'
+                ? {
+                      backgroundImage: `url(${guestBackgroundImage})`,
+                      backgroundSize: 'cover',
+                      backgroundPosition: 'center',
+                  }
+                : {}
+        "
+    >
+        <div
+            :class="{
+                'bg-grid-background absolute inset-0 bg-top bg-slate-400':
+                    guestBackgroundLayout == 'linear_background',
+                'bg-site-background absolute inset-0 bg-center [mask-image:linear-gradient(180deg,white,rgba(255,255,255,0))]':
+                    guestBackgroundLayout == 'dotted_gradient_background',
+            }"
+            v-if="!hasDarkMode"
+        ></div>
+        <div
+            class="dark:bg-dark-header container relative bg-white px-6 pb-8 pt-10 shadow-xl ring-1 ring-gray-900/5 dark:ring-gray-400/5 sm:mx-auto sm:rounded-lg sm:px-10"
+        >
+            <div class="mx-auto max-w-full">
+                <img
+                    v-if="route.meta?.showLogo"
+                    :src="getLogo"
+                    class="mb-4 h-20"
+                    alt="ScriptMint"
+                />
+                <router-view />
+            </div>
+        </div>
+    </div>
+</template>
+
+<script>
+export default {}
+</script>
+
+<script setup>
+import { computed } from "vue"
+import { useRoute } from "vue-router"
+import { getConfig } from "@core/helpers/action"
+
+const route = useRoute()
+
+const hasDarkMode = computed(() =>
+    getConfig("layout.display").value == "dark" ? true : false
+)
+const getLogo = hasDarkMode.value
+    ? getConfig("assets.logoLight")
+    : getConfig("assets.logo")
+
+const guestBackgroundLayout = computed(
+    () => getConfig("system.defaultGuestPageLayout").value
+)
+
+const guestBackgroundImage = computed(
+    () => getConfig("assets.guestFullPageBackground").value
+)
+</script>
