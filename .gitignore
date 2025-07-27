@@ -3,6 +3,10 @@
 /public/hot
 /public/storage
 /vendor
+/storage/debugbar
+/storage/framework/cache
+/storage/framework/sessions
+/storage/framework/views
 .env
 .env.backup
 .env.production
