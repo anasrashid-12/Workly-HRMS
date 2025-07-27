@@ -6,3 +6,24 @@
 @use '@fortawesome/fontawesome-free/css/all';
 
 @use 'tailwindcss/utilities';
+
+.hero-image {
+  position: absolute;
+  right: auto;
+  top: 0px;
+  right: 50px;
+  max-height: 650px;
+  width: auto;
+}
+
+.cusrosal-indecator::after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 1px;
+  background-color: #dee2f1;
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  border-radius: 2px;
+}

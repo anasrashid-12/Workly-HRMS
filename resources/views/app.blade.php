@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 
-<head>
+  <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,13 +14,13 @@
 
     <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
     @vite(['resources/js/app.js'])
-</head>
+  </head>
 
-<body class="{{ config('config.layout.display') }}">
+  <body class="{{ config('config.layout.display') }}" site="1">
     <div id="root" class="theme-{{ config('config.system.color_scheme', 'default') }}">
-        <router-view></router-view>
+      <router-view></router-view>
     </div>
     <script src="/js/lang"></script>
-</body>
+  </body>
 
 </html>

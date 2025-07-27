@@ -42,7 +42,7 @@
     "ua-parser/uap-php": "^3.9.14"
   },
   "require-dev": {
-    "barryvdh/laravel-debugbar": "^3.8.1",
+    "barryvdh/laravel-debugbar": "^3.15",
     "fakerphp/faker": "^1.21",
     "laravel/pint": "^1.6",
     "mockery/mockery": "^1.5.1",
@@ -50,8 +50,8 @@
     "pestphp/pest": "^3.0",
     "pestphp/pest-plugin-faker": "^3.0",
     "pestphp/pest-plugin-laravel": "^3.0",
-    "spatie/pest-plugin-test-time": "^2.0",
-    "spatie/laravel-ignition": "^2.0"
+    "spatie/laravel-ignition": "^2.0",
+    "spatie/pest-plugin-test-time": "^2.0"
   },
   "autoload": {
     "psr-4": {

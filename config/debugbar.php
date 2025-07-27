@@ -21,6 +21,18 @@ return [
     ],
 
     /*
+    |--------------------------------------------------------------------------
+    | Editor
+    |--------------------------------------------------------------------------
+    |
+    | Choose your preferred editor to use when clicking file paths in the Debugbar.
+    | Supported: "phpstorm", "vscode", "vscode-insiders", "sublime", "atom", "emacs",
+    |            "macvim", "xdebug"
+    |
+    */
+    'editor' => env('DEBUGBAR_EDITOR', 'vscode'),
+
+    /*
      |--------------------------------------------------------------------------
      | Storage settings
      |--------------------------------------------------------------------------

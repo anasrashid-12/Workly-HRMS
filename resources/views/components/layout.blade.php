@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 
-<head>
+  <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,25 +14,26 @@
 
     <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
     @vite(['resources/js/site.js', 'resources/sass/site.scss'], 'site/build')
-</head>
+  </head>
 
-<body class="{{ config('config.layout.display') }} theme-{{ config('config.system.color_scheme', 'default') }}">
+  <body class="{{ config('config.layout.display') }} theme-{{ config('config.system.color_scheme', 'default') }}"
+    site="1">
     <div class="flex min-h-screen items-center overflow-hidden bg-gray-800">
-        <div class="mx-auto w-full max-w-screen-xl px-4 py-4 sm:px-6">
-            <div class="rounded-lg bg-gray-200 px-4 py-16 sm:px-6 sm:py-24 md:grid md:place-items-center lg:px-8">
-                <div class="mx-auto max-w-max">
-                    <main class="sm:flex">
-                        {{ $slot }}
-                    </main>
+      <div class="mx-auto w-full max-w-screen-xl px-4 py-4 sm:px-6">
+        <div class="rounded-lg bg-gray-200 px-4 py-16 sm:px-6 sm:py-24 md:grid md:place-items-center lg:px-8">
+          <div class="mx-auto max-w-max">
+            <main class="sm:flex">
+              {{ $slot }}
+            </main>
 
-                    <div class="mt-6 flex justify-center">
-                        <a class="rounded bg-gray-800 px-4 py-2 text-gray-200"
-                            href="/">{{ trans('dashboard.dashboard') }}</a>
-                    </div>
-                </div>
+            <div class="mt-6 flex justify-center">
+              <a class="rounded bg-gray-800 px-4 py-2 text-gray-200"
+                href="/">{{ trans('dashboard.dashboard') }}</a>
             </div>
+          </div>
         </div>
+      </div>
     </div>
-</body>
+  </body>
 
 </html>
