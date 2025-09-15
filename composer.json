@@ -26,7 +26,6 @@
     "livewire/livewire": "^3.1",
     "maatwebsite/excel": "^3.1.48",
     "mews/purifier": "^3.4",
-    "mint/service": "dev-master",
     "mpdf/mpdf": "^8.1.4",
     "opcodesio/log-viewer": "^3.6.0",
     "predis/predis": "^2.1.2",

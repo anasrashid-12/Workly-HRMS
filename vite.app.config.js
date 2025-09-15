@@ -8,6 +8,10 @@ export default defineConfig(() => {
     console.log("\n =========== BUILDING APP =========== ")
 
     return {
+        // server: {
+        //     host: 'frappeos.test',
+        //     port: 5173,
+        // },
         plugins: [
             laravel({
                 input: ["resources/js/app.js"],

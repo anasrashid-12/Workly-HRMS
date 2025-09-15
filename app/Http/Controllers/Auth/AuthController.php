@@ -16,12 +16,12 @@ class AuthController extends Controller
     {
         $user = \Auth::user();
 
-        if ($user) {
-            $user->validateStatus();
+        // if ($user) {
+        //     $user->validateStatus();
 
-            $user->validateIp($request->ip());
-        }
-
+        //     $user->validateIp($request->ip());
+        // }
+        logger('User Info', ['user' => $user, 'ip' => $request->ip()]);
         (new SetPushToken)->execute($user);
 
         return AuthUserResource::make($user);

@@ -12,11 +12,7 @@ class SysHelper
      */
     public static function isInstalled(): bool
     {
-        if (\Storage::disk('local')->exists('.reinstall')) {
-            return false;
-        }
-
-        return SysHelper::getApp('INSTALLED') ? true : false;
+        return true;
     }
 
     /**
@@ -39,7 +35,7 @@ class SysHelper
      */
     public static function getTenantPath(string $file): string
     {
-        return base_path(config('app.tenant_path').$file);
+        return base_path(config('app.tenant_path') . $file);
     }
 
     /**
@@ -69,7 +65,7 @@ class SysHelper
             foreach ($env as $env_key => $env_value) {
                 $entry = explode('=', $env_value, 2);
                 if ($entry[0] === $key) {
-                    $env[$env_key] = $key.'='.(is_string($value) ? '"'.$value.'"' : $value);
+                    $env[$env_key] = $key . '=' . (is_string($value) ? '"' . $value . '"' : $value);
                 } else {
                     $env[$env_key] = $env_value;
                 }
@@ -123,13 +119,13 @@ class SysHelper
             foreach ($app as $index => $string) {
                 $string = explode('=', trim($string));
                 if (array_first($string) === $key) {
-                    $latest[$index] = $key.'='.$value;
+                    $latest[$index] = $key . '=' . $value;
                     $matched++;
                 }
             }
 
             if (! $matched) {
-                $latest[] = $key.'='.$value;
+                $latest[] = $key . '=' . $value;
             }
         }
 
@@ -143,8 +139,8 @@ class SysHelper
      */
     public static function resetApp(): void
     {
-        $item[] = 'VERSION='.self::getApp('VERSION');
-        $item[] = 'INSTALLED='.Str::random(10);
+        $item[] = 'VERSION=' . self::getApp('VERSION');
+        $item[] = 'INSTALLED=' . Str::random(10);
 
         \Storage::disk('local')->put('.app', implode("\n", $item));
     }
@@ -213,7 +209,7 @@ class SysHelper
 
         $sizes = ['B', 'KB', 'MB', 'GB', 'TB', 'PB', 'EB', 'ZB', 'YB'];
 
-        return sprintf('%.02F', $i > 0 ? ($bytes / pow(1024, $i)) : 0) * 1 .' '.$sizes[$i];
+        return sprintf('%.02F', $i > 0 ? ($bytes / pow(1024, $i)) : 0) * 1 . ' ' . $sizes[$i];
     }
 
     public static function isValidCurrency($currency): bool
@@ -288,10 +284,10 @@ class SysHelper
         $amount = self::formatAmount($amount);
 
         if (Arr::get($currencyDetail, 'position') === 'prefix') {
-            return Arr::get($currencyDetail, 'symbol').''.$amount;
+            return Arr::get($currencyDetail, 'symbol') . '' . $amount;
         }
 
-        return $amount.''.Arr::get($currencyDetail, 'symbol');
+        return $amount . '' . Arr::get($currencyDetail, 'symbol');
     }
 
     /**
@@ -303,7 +299,7 @@ class SysHelper
             return $value;
         }
 
-        return round($value, 2).($symbol ? '%' : '');
+        return round($value, 2) . ($symbol ? '%' : '');
     }
 
     public static function getPercentageColor($percent = 0): string

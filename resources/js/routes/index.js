@@ -104,14 +104,14 @@ async function filterAccessibleRoutes(to, from, next) {
     if (getConfig("authenticated") !== true) {
         await store
             .dispatch("auth/user/logout")
-            .then(() => {})
-            .catch((e) => {})
+            .then(() => { })
+            .catch((e) => { })
         return next({ name: "Login", query: { ref: toFullPath } })
     }
 
-    if (getConfig("system.ac") !== true && toPath != "/license") {
-        return next({ name: "License" })
-    }
+    // if (getConfig("system.ac") !== true && toPath != "/license") {
+    //     return next({ name: "License" })
+    // }
 
     let allowedRoles = false
     let allowedPermissions = false

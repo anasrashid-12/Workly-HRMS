@@ -7,6 +7,10 @@ export default defineConfig(() => {
     console.log("\n =========== BUILDING SITE =========== ")
 
     return {
+        // server: {
+        //     host: 'frappeos.test',
+        //     port: 5173,
+        // },
         plugins: [
             laravel({
                 buildDirectory: "site/build",

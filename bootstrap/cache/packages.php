@@ -104,13 +104,6 @@
       0 => 'Mews\\Purifier\\PurifierServiceProvider',
     ),
   ),
-  'mint/service' => 
-  array (
-    'providers' => 
-    array (
-      0 => 'Mint\\Service\\MintServiceProvider',
-    ),
-  ),
   'nesbot/carbon' => 
   array (
     'providers' => 

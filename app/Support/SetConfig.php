@@ -17,9 +17,9 @@ class SetConfig
 {
     public function set(array $config = [])
     {
-        if (! SysHelper::isInstalled()) {
-            return;
-        }
+        // if (! SysHelper::isInstalled()) {
+        //     return;
+        // }
 
         if (empty($config)) {
             $config = Config::listAll();

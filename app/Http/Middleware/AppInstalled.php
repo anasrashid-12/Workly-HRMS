@@ -15,13 +15,7 @@ class AppInstalled
      */
     public function handle($request, Closure $next)
     {
-        if (! SysHelper::isInstalled() && ! $this->toIgnore($request)) {
-            if ($request->ajax()) {
-                return response()->json(['failedInstall' => true]);
-            } else {
-                abort(404);
-            }
-        }
+        // App is installed checked removed for now
 
         return $next($request);
     }

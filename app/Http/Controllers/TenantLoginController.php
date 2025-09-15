@@ -22,7 +22,7 @@ class TenantLoginController extends Controller
 
         $domainName = Arr::get(parse_url(config('app.url')), 'host');
 
-        $subdomain = 'https://'.$tenant->domain.'.'.$domainName;
+        $subdomain = 'https://' . $tenant->domain . '.' . $domainName;
 
         $token = (string) Str::uuid();
         $tenant->setMeta([
@@ -32,11 +32,11 @@ class TenantLoginController extends Controller
         $tenant->save();
 
         if ($tenant->custom_domain) {
-            $url = Str::startsWith('http', $tenant->custom_domain) ? $tenant->custom_domain : 'https://'.$tenant->custom_domain;
+            $url = Str::startsWith('http', $tenant->custom_domain) ? $tenant->custom_domain : 'https://' . $tenant->custom_domain;
 
-            return redirect()->away($url.'/login-as-link?token='.$token);
+            return redirect()->away($url . '/login-as-link?token=' . $token);
         }
 
-        return redirect()->away($subdomain.'/login-as-link?token='.$token);
+        return redirect()->away($subdomain . '/login-as-link?token=' . $token);
     }
 }
