@@ -52,5 +52,6 @@ class AppServiceProvider extends ServiceProvider
         Validator::includeUnvalidatedArrayKeys();
 
         Relation::morphMap($this->relations());
+        Schema::defaultStringLength(191);
     }
 }

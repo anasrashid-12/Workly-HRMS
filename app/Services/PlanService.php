@@ -12,6 +12,7 @@ class PlanService
 {
     public function preRequisite(Request $request): array
     {
+
         $modules = [
             [
                 'label' => __('plan.modules.leave'),
@@ -60,6 +61,10 @@ class PlanService
             [
                 'label' => __('plan.modules.utility'),
                 'value' => 'utility',
+            ],
+            [
+                'label' => __('plan.modules.support_center'),
+                'value' => 'supportCenter',
             ],
         ];
 
