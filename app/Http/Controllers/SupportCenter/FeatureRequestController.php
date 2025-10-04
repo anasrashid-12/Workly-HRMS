@@ -1,0 +1,67 @@
+<?php
+
+namespace App\Http\Controllers\SupportCenter;
+
+use App\Http\Controllers\Controller;
+use App\Http\Resources\SupportCenter\FeatureRequestResource;
+use App\Models\SupportCenter\FeatureRequest;
+use App\Services\SupportCenter\FeatureRequestListService;
+use App\Services\SupportCenter\FeatureRequestService;
+use Illuminate\Http\Request;
+
+class FeatureRequestController extends Controller
+{
+    public function __construct()
+    {
+        $this->middleware('test.mode.restriction')->only(['destroy']);
+    }
+
+    public function preRequisite(FeatureRequestService $service)
+    {
+        $this->authorize('preRequisite', FeatureRequest::class);
+
+        return response()->ok($service->preRequisite());
+    }
+
+    public function index(Request $request, FeatureRequestListService $service)
+    {
+        $this->authorize('viewAny', FeatureRequest::class);
+
+        return $service->paginate($request);
+    }
+
+    public function show(FeatureRequest $featureRequest, FeatureRequestService $service)
+    {
+        $service->exists($featureRequest);
+
+        $this->authorize('view', $featureRequest);
+
+        return FeatureRequestResource::make($featureRequest);
+    }
+
+    public function replayAdd(Request $request, $uuid, FeatureRequestService $service)
+    {
+        $featureRequest = $service->getFeatureByUuid($uuid);
+
+        $this->authorize('feature-request:add-replay', $featureRequest);
+
+        $service->replayAdd($request, $featureRequest);
+
+        return response()->success([
+            'message' => trans('global.added', ['attribute' => trans('supportCenter.feature.reply')]),
+        ]);
+    }
+
+    public function removeReply($uuid, FeatureRequestService $service)
+    {
+        $reply = $service->getReplyByUuid($uuid);
+
+        $this->authorize('feature-request:remove-replay', $reply);
+
+        $service->removeReply($reply);
+
+        return response()->success([
+            'message' => trans('global.deleted', ['attribute' => trans('supportCenter.feature.reply')]),
+        ]);
+    }
+}

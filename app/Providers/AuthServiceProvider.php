@@ -21,6 +21,7 @@ class AuthServiceProvider extends ServiceProvider
         'App\Models\Subscription' => 'App\Policies\SubscriptionPolicy',
         'App\Models\Subscriber' => 'App\Policies\SubscriberPolicy',
         'App\Models\Query' => 'App\Policies\QueryPolicy',
+        'App\Models\SupportCenter\FeatureRequest' => 'App\Policies\SupportCenter\FeatureRequestPolicy',
     ];
 
     /**

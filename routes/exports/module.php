@@ -4,6 +4,7 @@ use App\Http\Controllers\PlanExportController;
 use App\Http\Controllers\QueryExportController;
 use App\Http\Controllers\SubscriberExportController;
 use App\Http\Controllers\SubscriptionExportController;
+use App\Http\Controllers\SupportCenter\FeatureRequestExportController;
 use App\Http\Controllers\TenantExportController;
 use Illuminate\Support\Facades\Route;
 
@@ -16,3 +17,6 @@ Route::get('subscriptions/export', SubscriptionExportController::class)->middlew
 Route::get('subscribers/export', SubscriberExportController::class)->middleware('permission:subscriber:read');
 
 Route::get('queries/export', QueryExportController::class)->middleware('permission:query:read');
+
+Route::get('support/feature-requests/export', [FeatureRequestExportController::class, '__invoke']);
+// ->middleware('permission:support-center:export');

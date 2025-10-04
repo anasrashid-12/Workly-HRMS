@@ -1,9 +1,7 @@
 <template>
-    <div
-        :class="{
-            'space-y-4': spacing,
-        }"
-    >
+    <div :class="{
+        'space-y-4': spacing,
+    }">
         <div>
             <slot name="header"></slot>
         </div>
