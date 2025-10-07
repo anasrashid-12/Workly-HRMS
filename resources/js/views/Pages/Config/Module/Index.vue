@@ -1,68 +1,42 @@
 <template>
     <ConfigPage>
         <template #action> </template>
-        <FormAction
-            no-card
-            :init-url="initUrl"
-            :init-form="initForm"
-            :form="form"
-            action="storeModule"
-            stay-on
-            redirect="Config"
-        >
-            <CardHeader
-                first
-                :title="$trans('config.module.module_config')"
-                :description="$trans('config.module.module_info')"
-            ></CardHeader>
+        <FormAction no-card :init-url="initUrl" :init-form="initForm" :form="form" action="storeModule" stay-on
+            redirect="Config">
+            <CardHeader first :title="$trans('config.module.module_config')"
+                :description="$trans('config.module.module_info')">
+            </CardHeader>
 
             <draggable :list="form.modules" item-key="name" handle=".handle">
                 <template #item="{ element, index }">
                     <BaseFieldset :class="{ 'mt-4': index > 0 }">
                         <template #legend>
                             <div class="flex items-center">
-                                <i
-                                    class="fas fa-arrows mr-2 cursor-pointer handle"
-                                ></i>
+                                <i class="fas fa-arrows mr-2 cursor-pointer handle"></i>
                                 <span class="flex items-center">
                                     {{ element.label }}
                                     <span class="ml-2">
-                                        <BaseSwitch
-                                            reverse
-                                            v-model="element.visibility"
-                                            :name="element.name"
-                                            v-model:error="
-                                                formErrors[element.name]
-                                            "
-                                        />
+                                        <BaseSwitch reverse v-model="element.visibility" :name="element.name"
+                                            v-model:error="formErrors[element.name]
+                                                " />
                                     </span>
                                 </span>
                             </div>
                         </template>
 
-                        <div
-                            class="grid grid-cols-3 gap-4 pl-4"
-                            v-if="
-                                element.children.length > 0 &&
-                                element.visibility
-                            "
-                        >
-                            <div
-                                class="col-span-3 sm:col-span-1"
-                                v-for="subItem in element.children"
-                                :key="subItem.name"
-                            >
-                                <BaseSwitch
-                                    reverse
-                                    v-model="subItem.visibility"
-                                    :name="subItem.name"
-                                    :label="subItem.label"
-                                    v-model:error="formErrors[subItem.name]"
-                                />
+                        <div class="grid grid-cols-3 gap-4 pl-4" v-if="
+                            element.children.length > 0 &&
+                            element.visibility
+                        ">
+                            <div class="col-span-3 sm:col-span-1" v-for="subItem in element.children"
+                                :key="subItem.name">
+                                <BaseSwitch reverse v-model="subItem.visibility" :name="subItem.name"
+                                    :label="subItem.label" v-model:error="formErrors[subItem.name]" />
                             </div>
                         </div>
                     </BaseFieldset>
                 </template>
+
             </draggable>
 
             <!-- <div class="space-y-4">

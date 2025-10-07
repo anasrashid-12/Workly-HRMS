@@ -3,18 +3,9 @@
         <BaseLoader :is-loading="isLoading">
             <template v-if="noCard">
                 <slot></slot>
-                <FormActionButton
-                    class="mt-6"
-                    :disabled="disabled"
-                    :submit-text="submitText"
-                    v-if="!noActionButton"
-                    :is-modal="isModal"
-                    :cancel-action="cancelAction"
-                    :redirect="redirect"
-                    :keep-adding="shouldKeepAdding"
-                    :button-padding="buttonPadding"
-                    @cancelled="emit('cancelled')"
-                >
+                <FormActionButton class="mt-6" :disabled="disabled" :submit-text="submitText" v-if="!noActionButton"
+                    :is-modal="isModal" :cancel-action="cancelAction" :redirect="redirect"
+                    :keep-adding="shouldKeepAdding" :button-padding="buttonPadding" @cancelled="emit('cancelled')">
                     <slot name="additionalButton"></slot>
                 </FormActionButton>
                 <slot name="additionalAction"></slot>
@@ -24,17 +15,10 @@
                 <BaseCard :less-padding="lessPadding">
                     <slot></slot>
                     <template #footer>
-                        <FormActionButton
-                            :disabled="disabled"
-                            :submit-text="submitText"
-                            v-if="!noActionButton"
-                            :is-modal="isModal"
-                            :cancel-action="cancelAction"
-                            :redirect="redirect"
-                            :keep-adding="shouldKeepAdding"
-                            :button-padding="buttonPadding"
-                            @cancelled="emit('cancelled')"
-                        >
+                        <FormActionButton :disabled="disabled" :submit-text="submitText" v-if="!noActionButton"
+                            :is-modal="isModal" :cancel-action="cancelAction" :redirect="redirect"
+                            :keep-adding="shouldKeepAdding" :button-padding="buttonPadding"
+                            @cancelled="emit('cancelled')">
                             <slot name="additionalButton"></slot>
                         </FormActionButton>
                     </template>
@@ -273,7 +257,7 @@ const getPreRequisites = async () => {
     await store
         .dispatch(
             (props.preRequisiteUrl || props.initUrl) +
-                (props.preRequisiteCustomUrl || "preRequisite"),
+            (props.preRequisiteCustomUrl || "preRequisite"),
             data
         )
         .then((response) => {

@@ -20,23 +20,16 @@
                         </div>
                     </div>
                     <div class="flex items-center gap-2 dark:text-gray-300">
-                        <BaseButton
-                            design="white"
-                            size="xs"
-                            @click="markAllAsRead"
-                        >
+                        <BaseButton design="white" size="xs" @click="markAllAsRead">
                             <i class="fas fa-check-double mr-1"></i>
                             {{
                                 $trans("global.mark_all", {
                                     attribute: $trans("notification.as_read"),
                                 })
-                            }}</BaseButton
-                        >
-                        <BaseButton
-                            size="xs"
-                            @click="router.push({ name: 'Dashboard' })"
-                            >{{ $trans("dashboard.dashboard") }}</BaseButton
-                        >
+                            }}
+                        </BaseButton>
+                        <BaseButton size="xs" @click="router.push({ name: 'Dashboard' })">{{
+                            $trans("dashboard.dashboard") }}</BaseButton>
                         <!-- <span
                             class="cursor-pointer"
                             @click="router.push({ name: 'Config' })"
@@ -52,58 +45,35 @@
                 <BaseLoader v-if="state.isLoading">
                     <div class="flex justify-center items-center p-6">
                         <span
-                            class="text-center text-xs border border-gray-300 dark:border-gray-600 rounded-full px-4 py-2 cursor-pointer"
-                        >
+                            class="text-center text-xs border border-gray-300 dark:border-gray-600 rounded-full px-4 py-2 cursor-pointer">
                             {{ $trans("general.loading") }}
                         </span>
                     </div>
                 </BaseLoader>
 
-                <div
-                    v-for="(notification, index) in notifications.data"
-                    :key="notification.uuid"
-                    :class="{
-                        'bg-gray-100 dark:bg-gray-800': !notification.isRead,
-                    }"
-                    @click=""
-                >
+                <div v-for="(notification, index) in notifications.data" :key="notification.uuid" :class="{
+                    'bg-gray-100 dark:bg-gray-800': !notification.isRead,
+                }" @click="">
                     <div class="p-6">
                         <div class="flex items-center justify-between">
-                            <div
-                                class="flex items-center mb-4 cursor-pointer"
-                                @click=""
-                            >
-                                <img
-                                    v-if="notification.sender?.avatar"
-                                    class="w-10 h-10 rounded-full"
-                                    :src="notification.sender?.avatar"
-                                    alt="User avatar"
-                                />
+                            <div class="flex items-center mb-4 cursor-pointer" @click="">
+                                <img v-if="notification.sender?.avatar" class="w-10 h-10 rounded-full"
+                                    :src="notification.sender?.avatar" alt="User avatar" />
                                 <div class="ml-3 dark:text-gray-300">
                                     <h3 class="font-semibold">
                                         {{ notification.sender?.name }}
                                     </h3>
-                                    <p
-                                        class="text-xs text-gray-500 dark:text-gray-400"
-                                    >
-                                        <span
-                                            v-tooltip="
-                                                notification.createdAt.formatted
-                                            "
-                                        >
+                                    <p class="text-xs text-gray-500 dark:text-gray-400">
+                                        <span v-tooltip="notification.createdAt.formatted
+                                            ">
                                             {{
                                                 getTimeAgo(
                                                     notification.createdAt.at
                                                 )
                                             }}
                                         </span>
-                                        <span
-                                            class="block mt-1"
-                                            v-if="notification.readAt.value"
-                                        >
-                                            <i
-                                                class="fas fa-check-double text-success"
-                                            ></i>
+                                        <span class="block mt-1" v-if="notification.readAt.value">
+                                            <i class="fas fa-check-double text-success"></i>
                                             {{ notification.readAt.formatted }}
                                         </span>
                                     </p>
@@ -111,24 +81,17 @@
                             </div>
                         </div>
 
-                        <div
-                            class="w-full cursor-pointer"
-                            @click="handleNotificationClick(notification)"
-                        >
+                        <div class="w-full cursor-pointer" @click="handleNotificationClick(notification)">
                             <div class="text-gray-600 dark:text-gray-300">
                                 {{ notification.subject }}
                             </div>
-                            <div
-                                class="text-sm text-gray-500 dark:text-gray-400"
-                            >
+                            <div class="text-sm text-gray-500 dark:text-gray-400">
                                 {{ notification.content }}
                             </div>
                         </div>
                     </div>
-                    <div
-                        v-if="index < notifications.data.length - 1"
-                        class="border-b border-gray-200 dark:border-gray-700"
-                    ></div>
+                    <div v-if="index < notifications.data.length - 1"
+                        class="border-b border-gray-200 dark:border-gray-700"></div>
                 </div>
 
                 <div v-if="notifications.data.length === 0">
@@ -139,18 +102,11 @@
                     </div>
                 </div>
 
-                <div
-                    v-if="state.nextCursor && !state.isLoading"
-                    class="text-center py-4"
-                >
+                <div v-if="state.nextCursor && !state.isLoading" class="text-center py-4">
                     <span
                         class="text-xs border border-gray-300 dark:border-gray-600 dark:text-gray-400 rounded-full px-4 py-2 cursor-pointer"
-                        @click="getNotifications(state.nextCursor)"
-                    >
-                        <i
-                            class="fas fa-spinner mr-2"
-                            :class="{ 'animate-spin': state.isLoading }"
-                        ></i>
+                        @click="getNotifications(state.nextCursor)">
+                        <i class="fas fa-spinner mr-2" :class="{ 'animate-spin': state.isLoading }"></i>
                         {{ $trans("general.show_more") }}
                     </span>
                 </div>

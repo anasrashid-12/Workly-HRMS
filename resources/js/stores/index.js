@@ -24,6 +24,7 @@ import tenant from "@stores/modules/tenant"
 import subscription from "@stores/modules/subscription"
 import subscriber from "@stores/modules/subscriber"
 import query from "@stores/modules/query"
+import supportCenter from "@stores/modules/supportCenter"
 
 const initialState = () => ({})
 
@@ -52,6 +53,7 @@ const store = createStore({
         subscription,
         subscriber,
         query,
+        supportCenter
     },
     state: initialState,
     mutations: {},

@@ -7,6 +7,7 @@ use App\Concerns\HasFilter;
 use App\Concerns\HasMeta;
 use App\Concerns\HasUuid;
 use App\Enums\TenantStatus;
+use App\Models\supportCenter\FeatureRequest;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -50,5 +51,10 @@ class Tenant extends Model
             ->logAll()
             ->logExcept(['updated_at'])
             ->logOnlyDirty();
+    }
+
+    public function featureRequests(): HasMany
+    {
+        return $this->hasMany(FeatureRequest::class);
     }
 }

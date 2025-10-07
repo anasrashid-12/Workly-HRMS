@@ -234,4 +234,5 @@ return [
             'name' => 'Name',
         ],
     ],
+    'add_reply' => 'Add Reply',
 ];

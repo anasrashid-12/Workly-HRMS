@@ -3,5 +3,15 @@
         "name": "user",
         "label": "user.user",
         "children": []
+    },
+    {
+        "name": "supportCenter",
+        "label": "supportCenter.support_center",
+        "children": [
+            {
+                "name": "featureRequest",
+                "label": "supportCenter.feature.feature_request"
+            }
+        ]
     }
 ]

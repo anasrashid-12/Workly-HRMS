@@ -18,6 +18,7 @@ return [
         'task' => 'Task',
         'custom_field' => 'Custom Field',
         'utility' => 'Utility',
+        'support_center' => 'Support Center',
     ],
     'props' => [
         'name' => 'Name',

@@ -2,34 +2,20 @@
     <div>
         <BaseLabel :for="state.uniqueId" v-if="label">
             {{ label }}
-            <span v-if="labelHint" class="ml-2" v-tooltip="labelHint"
-                ><i class="fas fa-question-circle"></i
-            ></span>
+            <span v-if="labelHint" class="ml-2" v-tooltip="labelHint"><i class="fas fa-question-circle"></i></span>
         </BaseLabel>
-        <div
-            :class="{
-                'mt-1': label,
-            }"
-        >
-            <textarea
-                ref="textarea"
-                :id="state.uniqueId"
-                v-bind="$attrs"
-                :placeholder="placeholder || label"
+        <div :class="{
+            'mt-1': label,
+        }">
+            <textarea ref="textarea" :id="state.uniqueId" v-bind="$attrs" :placeholder="placeholder || label"
                 :rows="rows"
                 class="focus:border-primary block w-full border-0 border-gray-300 bg-inherit text-sm shadow-sm focus:ring-0 dark:border-gray-700 dark:text-gray-200 dark:focus:border-gray-200 dark:focus:ring-gray-700"
                 :class="{
                     'border-b-2': !invisible,
-                }"
-                @input="updateInput"
-                :value="modelValue"
-            />
+                }" @input="updateInput" :value="modelValue" />
         </div>
-        <div
-            v-if="showCharCount"
-            class="mt-1 text-xs text-gray-500 dark:text-gray-400"
-        >
-            {{ charCount }} characters
+        <div v-if="showCharCount" class="mt-1 text-xs text-gray-500 dark:text-gray-400">
+            {{ charCount }} {{ $trans('global.character') }}
         </div>
         <FormError :error="error" />
     </div>
@@ -55,6 +41,10 @@ const props = defineProps({
     rows: {
         type: Number,
         default: 3,
+    },
+    height: {
+        type: Boolean,
+        default: false,
     },
     labelHint: {
         type: String,
