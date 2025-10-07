@@ -75,7 +75,9 @@
             "feature-request:export": ["user"],
             "feature-request:view-replay": [],
             "feature-request:add-replay": [],
-            "feature-request:remove-replay": []
+            "feature-request:update-replay": [],
+            "feature-request:remove-replay": [],
+            "feature-request:update-status": []
         }
     }
 }

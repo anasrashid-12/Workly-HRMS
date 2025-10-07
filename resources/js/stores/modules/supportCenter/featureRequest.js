@@ -35,6 +35,36 @@ const featureRequest = {
                     throw error
                 })
         },
+        async updateStatus({ state, commit }, payload) {
+            return await Api.custom({
+                url: state.initURL + '/' + payload.uuid + "/status",
+                method: "PATCH",
+                data: payload.form,
+            })
+            .then((response) => {  
+                return response
+                // toast.success(response.message)
+            })
+            .catch((error) => {
+                commit("SET_FORM_ERRORS", Form.getErrors(error))
+                throw error
+            })
+        },
+
+        async updateReplay({ state, commit }, payload) {
+            return await Api.custom({
+                url: state.initURL + '/' + payload.uuid + "/replay",
+                method: "PATCH",
+                data: payload.form,
+            })
+            .then((response) => {   
+                return response
+            })
+            .catch((error) => {
+                throw error
+            })
+        },
+        
         async removeReply({ state, commit }, payload) {
             return await Api.custom({
                 url: state.initURL + '/' + payload.uuid + "/replay",

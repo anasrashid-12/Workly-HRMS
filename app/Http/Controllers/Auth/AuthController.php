@@ -21,7 +21,7 @@ class AuthController extends Controller
 
         //     $user->validateIp($request->ip());
         // }
-        logger('User Info', ['user' => $user, 'ip' => $request->ip()]);
+        // logger('User Info', ['user' => $user, 'ip' => $request->ip()]);
         (new SetPushToken)->execute($user);
 
         return AuthUserResource::make($user);

@@ -39,6 +39,7 @@ class FeatureRequestResource extends JsonResource
                     'sender' => $reply->send_by,
                     'created_at' => \Cal::dateTime($reply->created_at),
                 ]),
+            'tenant' => $this->tenant,
             'created_at' => \Cal::dateTime($this->created_at),
             'updated_at' => \Cal::dateTime($this->updated_at),
         ];

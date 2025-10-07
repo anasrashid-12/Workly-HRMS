@@ -14,12 +14,18 @@ return [
         'module_description' => 'Feature Requests are division of your company dealing with a specific area of activity.',
         'module_example' => 'Admin, Finance, Human Resource are some examples of Feature Requests.',
         'no_reply' => 'No Replies',
-        'reply' => 'Reply',
-        'add_reply' => 'Add Reply',
+        'reply' => 'Replay',
+        'add_reply' => 'Add Replay',
         'replies' => 'Replies',
         'unknown_sender' => 'Unknown Sender',
+        'status' => 'Status',
+        'submitted_by' => 'Submitted By',
+        'requested_date' => 'Requested Date',
         'replay' => [
             'not_found' => 'not found',
+            'removed' => 'Remove Replay',
+            'update' => 'Update',
+            'cancel' => 'Cancel',
         ],
         'props' => [
             'title' => 'Title',
@@ -28,6 +34,7 @@ return [
             'status' => 'Status',
             'replies_count' => 'Total Replies',
             'feature_request_title' => 'Feature Request Title',
+            'tenant' => 'Tenant',
         ],
         'types' => [
             'bug_report' => 'Bug Report',

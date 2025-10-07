@@ -17,7 +17,7 @@ class FeatureRequestPolicy
      */
     public function preRequisite(User $user)
     {
-        return $user->hasAnyPermission(['feature-request:read', 'feature-request:add-reply', 'feature-request:remove-replay']);
+        return $user->hasAnyPermission(['feature-request:read', 'feature-request:add-replay', 'feature-request:remove-replay']);
     }
 
     /**
@@ -64,6 +64,7 @@ class FeatureRequestPolicy
     public function delete(User $user, FeatureRequest $model)
     {
         return $user->can('feature-request:remove-replay');
+        // feature-request:remove-replay
     }
 
     /**

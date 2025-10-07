@@ -47,14 +47,6 @@
                                     params: { uuid: feature.uuid },
                                 })
                                 ">{{ $trans('general.show') }}</FloatingMenuItem>
-                            <!--  -->
-                            <FloatingMenuItem v-if="perform('feature-request:add-replay')" icon="fas fa-plus" @click="
-                                router.push({
-                                    name: 'FeatureRequestAddReplay',
-                                    params: { uuid: feature.uuid },
-                                })
-                                ">{{ $trans('supportCenter.feature.add_reply') }}</FloatingMenuItem>
-
                         </FloatingMenu>
                     </DataCell>
                 </DataRow>

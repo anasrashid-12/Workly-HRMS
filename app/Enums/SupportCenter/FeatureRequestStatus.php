@@ -26,4 +26,9 @@ enum FeatureRequestStatus: string implements HasColor
             FeatureRequestStatus::REJECTED => 'danger',
         };
     }
+
+    public static function values(): array
+    {
+        return array_column(self::cases(), 'value');
+    }
 }

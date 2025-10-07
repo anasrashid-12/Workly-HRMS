@@ -6,7 +6,7 @@ use App\Concerns\HasFilter;
 use App\Concerns\HasMeta;
 use App\Concerns\HasParent;
 use App\Concerns\HasUuid;
-use Illuminate\Database\Eloquent\Builder;
+use App\Models\Tenant;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Spatie\Activitylog\LogOptions;
@@ -31,10 +31,10 @@ class FeatureRequest extends Model
         return $this->hasMany(FeatureRequestReplay::class);
     }
 
-    // public function scopeCurrentTenant(Builder $query)
-    // {
-    //     $query->where('tenant_id', config('saas.tenant.id'));
-    // }
+    public function tenant()
+    {
+        return $this->belongsTo(Tenant::class);
+    }
 
     public function getActivitylogOptions(): LogOptions
     {

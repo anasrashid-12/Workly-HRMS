@@ -38,6 +38,7 @@ class FeatureRequestService
 
     public function getFeatureByUuid(string $uuid): FeatureRequest
     {
+
         $featureRequest = FeatureRequest::where('uuid', $uuid)->first();
 
         if (! $featureRequest) {
@@ -47,9 +48,26 @@ class FeatureRequestService
         return $featureRequest;
     }
 
+    public function updateStatus(Request $request, FeatureRequest $featureRequest): void
+    {
+        \DB::beginTransaction();
+
+        $request->validate([
+            'status' => ['required', 'string', 'in:'.implode(',', FeatureRequestStatus::values())],
+        ]);
+
+        $featureRequest->update(['status' => $request->status]);
+
+        \DB::commit();
+    }
+
     public function replayAdd(Request $request, FeatureRequest $featureRequest): void
     {
         \DB::beginTransaction();
+
+        $request->validate([
+            'message' => ['required', 'string', 'max:1000'],
+        ]);
 
         $featureRequest->featureRequestReplays()->create([
             'message' => $request->message,
@@ -58,7 +76,30 @@ class FeatureRequestService
             'send_by' => auth()->user()?->name ?? 'System',
         ]);
 
-        $featureRequest->update(['status' => $request->status]);
+        \DB::commit();
+    }
+
+    public function updateReply(Request $request, FeatureRequestReplay $featureRequestReplay)
+    {
+        \DB::beginTransaction();
+
+        $request->validate([
+            'message' => ['required', 'string', 'max:1000'],
+        ]);
+
+        $featureRequestReplay->update([
+            'message' => $request->message,
+            'updated_by' => auth()->id(),
+        ]);
+
+        \DB::commit();
+    }
+
+    public function removeReply(FeatureRequestReplay $reply): void
+    {
+        \DB::beginTransaction();
+
+        $reply->delete();
 
         \DB::commit();
     }
@@ -72,14 +113,5 @@ class FeatureRequestService
         }
 
         return $reply;
-    }
-
-    public function removeReply(FeatureRequestReplay $reply): void
-    {
-        \DB::beginTransaction();
-
-        $reply->delete();
-
-        \DB::commit();
     }
 }

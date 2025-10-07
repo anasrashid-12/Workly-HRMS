@@ -18,5 +18,5 @@ Route::get('subscribers/export', SubscriberExportController::class)->middleware(
 
 Route::get('queries/export', QueryExportController::class)->middleware('permission:query:read');
 
-Route::get('support/feature-requests/export', [FeatureRequestExportController::class, '__invoke']);
-// ->middleware('permission:support-center:export');
+Route::get('support/feature-requests/export', [FeatureRequestExportController::class, '__invoke'])
+    ->middleware('permission:feature-request:export');

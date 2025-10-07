@@ -177,4 +177,5 @@ return [
         'already_sent' => ':attribute notification sent at :at.',
         'failed' => ':attribute notification sent but failed to deliver.',
     ],
+    'character' => 'Characters',
 ];

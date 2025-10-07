@@ -33,18 +33,6 @@ export default [
         },
         component: () => import('@views/Pages/SupportCenter/FeatureRequest/Show.vue'),
       },
-      {
-        path: ':uuid/add-reply',
-        name: 'FeatureRequestAddReplay',
-        meta: {
-          type: 'replay',
-          action: 'replayAdd',
-          trans: 'global.add',
-          label: 'supportCenter.feature.reply',
-          permissions: ['feature-request:add-replay'],
-        },
-        component: () => import('@views/Pages/SupportCenter/FeatureRequest/Action.vue'),
-      },
     ],
   },
 ]

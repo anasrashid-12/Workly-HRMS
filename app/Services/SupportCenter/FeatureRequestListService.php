@@ -72,7 +72,7 @@ class FeatureRequestListService extends ListGenerator
     public function filter(Request $request): Builder
     {
         $query = FeatureRequest::query()
-            ->with(['featureRequestReplays'])
+            ->with(['featureRequestReplays', 'tenant:id,name'])
             ->filter([
                 'App\QueryFilters\LikeMatch:title',
                 'App\QueryFilters\LikeMatch:type',

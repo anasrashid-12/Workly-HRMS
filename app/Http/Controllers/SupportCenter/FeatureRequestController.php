@@ -39,16 +39,42 @@ class FeatureRequestController extends Controller
         return FeatureRequestResource::make($featureRequest);
     }
 
+    public function updateStatus(Request $request, $uuid, FeatureRequestService $service)
+    {
+        $featureRequest = $service->getFeatureByUuid($uuid);
+
+        $this->authorize('feature-request:update-status', $featureRequest);
+
+        $service->updateStatus($request, $featureRequest);
+
+        return response()->success([
+            'message' => trans('global.updated', ['attribute' => trans('supportCenter.feature.status')]),
+        ]);
+    }
+
     public function replayAdd(Request $request, $uuid, FeatureRequestService $service)
     {
         $featureRequest = $service->getFeatureByUuid($uuid);
 
-        $this->authorize('feature-request:add-replay', $featureRequest);
+        $this->authorize('create', $featureRequest);
 
         $service->replayAdd($request, $featureRequest);
 
         return response()->success([
             'message' => trans('global.added', ['attribute' => trans('supportCenter.feature.reply')]),
+        ]);
+    }
+
+    public function updateReplay(Request $request, $uuid, FeatureRequestService $service)
+    {
+        $reply = $service->getReplyByUuid($uuid);
+
+        $this->authorize('feature-request:update-replay', $reply);
+
+        $service->updateReply($request, $reply);
+
+        return response()->success([
+            'message' => trans('global.updated', ['attribute' => trans('supportCenter.feature.reply')]),
         ]);
     }
 
