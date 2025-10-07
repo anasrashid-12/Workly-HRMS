@@ -34,7 +34,7 @@
                     </DataCell>
                     <DataCell name="replies_count">
                         <BaseBadge design="info"
-                            :label="feature.repliesCount > 0 ? `${feature.repliesCount} ${feature.repliesCount > 1 ? $trans('supportCenter.feature.replies') : $trans('supportCenter.feature.reply')}` : $trans('supportCenter.feature.no_reply')" />
+                            :label="feature.repliesCount > 0 ? `${feature.repliesCount} ${feature.repliesCount > 1 ? $trans('supportCenter.feature.reply.replies') : $trans('supportCenter.feature.reply.reply')}` : $trans('supportCenter.feature.reply.no_reply')" />
                     </DataCell>
                     <DataCell name="createdAt">
                         {{ feature.createdAt.formatted }}

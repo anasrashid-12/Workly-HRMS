@@ -13,7 +13,7 @@ class FeatureRequestController extends Controller
 {
     public function __construct()
     {
-        $this->middleware('test.mode.restriction')->only(['destroy']);
+        $this->middleware('test.mode.restriction')->only(['removeReply']);
     }
 
     public function preRequisite(FeatureRequestService $service)
@@ -52,29 +52,29 @@ class FeatureRequestController extends Controller
         ]);
     }
 
-    public function replayAdd(Request $request, $uuid, FeatureRequestService $service)
+    public function replyAdd(Request $request, $uuid, FeatureRequestService $service)
     {
         $featureRequest = $service->getFeatureByUuid($uuid);
 
         $this->authorize('create', $featureRequest);
 
-        $service->replayAdd($request, $featureRequest);
+        $service->addReply($request, $featureRequest);
 
         return response()->success([
-            'message' => trans('global.added', ['attribute' => trans('supportCenter.feature.reply')]),
+            'message' => trans('global.added', ['attribute' => trans('supportCenter.feature.reply.reply')]),
         ]);
     }
 
-    public function updateReplay(Request $request, $uuid, FeatureRequestService $service)
+    public function updateReply(Request $request, $uuid, FeatureRequestService $service)
     {
         $reply = $service->getReplyByUuid($uuid);
 
-        $this->authorize('feature-request:update-replay', $reply);
+        $this->authorize('feature-request:update-reply', $reply);
 
         $service->updateReply($request, $reply);
 
         return response()->success([
-            'message' => trans('global.updated', ['attribute' => trans('supportCenter.feature.reply')]),
+            'message' => trans('global.updated', ['attribute' => trans('supportCenter.feature.reply.reply')]),
         ]);
     }
 
@@ -82,12 +82,12 @@ class FeatureRequestController extends Controller
     {
         $reply = $service->getReplyByUuid($uuid);
 
-        $this->authorize('feature-request:remove-replay', $reply);
+        $this->authorize('feature-request:remove-reply', $reply);
 
         $service->removeReply($reply);
 
         return response()->success([
-            'message' => trans('global.deleted', ['attribute' => trans('supportCenter.feature.reply')]),
+            'message' => trans('global.deleted', ['attribute' => trans('supportCenter.feature.reply.reply')]),
         ]);
     }
 }

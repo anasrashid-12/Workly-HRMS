@@ -9,7 +9,6 @@ class NotificationController extends Controller
 {
     public function index(Request $request, NotificationService $service)
     {
-
         return $service->paginate($request);
     }
 

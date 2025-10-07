@@ -73,10 +73,10 @@
         "support_center": {
             "feature-request:read": ["user"],
             "feature-request:export": ["user"],
-            "feature-request:view-replay": [],
-            "feature-request:add-replay": [],
-            "feature-request:update-replay": [],
-            "feature-request:remove-replay": [],
+            "feature-request:view-reply": [],
+            "feature-request:add-reply": [],
+            "feature-request:update-reply": [],
+            "feature-request:remove-reply": [],
             "feature-request:update-status": []
         }
     }

@@ -2,7 +2,6 @@ import * as Api from "@core/apis"
 import * as Form from "@core/utils/form"
 import { useToast } from "vue-toastification"
 import { mutations, actions, getters } from "@stores/global"
-import { list } from "postcss"
 
 const toast = useToast()
 
@@ -20,10 +19,9 @@ const featureRequest = {
     },
     actions: {
         ...actions,
-
-        async replayAdd({ state, commit }, payload) {
+        async replyAdd({ state, commit }, payload) {
             await Api.custom({
-                url: state.initURL + "/" + payload.uuid + "/replay",
+                url: state.initURL + "/" + payload.uuid + "/reply",
                 method: "POST",
                 data: payload.form,
             })
@@ -43,7 +41,6 @@ const featureRequest = {
             })
             .then((response) => {  
                 return response
-                // toast.success(response.message)
             })
             .catch((error) => {
                 commit("SET_FORM_ERRORS", Form.getErrors(error))
@@ -51,9 +48,9 @@ const featureRequest = {
             })
         },
 
-        async updateReplay({ state, commit }, payload) {
+        async updateReply({ state, commit }, payload) {
             return await Api.custom({
-                url: state.initURL + '/' + payload.uuid + "/replay",
+                url: state.initURL + '/' + payload.uuid + "/reply",
                 method: "PATCH",
                 data: payload.form,
             })
@@ -61,13 +58,14 @@ const featureRequest = {
                 return response
             })
             .catch((error) => {
+                 commit("SET_FORM_ERRORS", Form.getErrors(error))
                 throw error
             })
         },
         
         async removeReply({ state, commit }, payload) {
             return await Api.custom({
-                url: state.initURL + '/' + payload.uuid + "/replay",
+                url: state.initURL + '/' + payload.uuid + "/reply",
                 method: "DELETE",
             })
             .then((response) => {   

@@ -43,7 +43,6 @@ class FeatureRequestListService extends ListGenerator
                 'label' => trans('supportCenter.feature.props.status'),
                 'sortable' => false,
                 'visibility' => true,
-                // 'print_label' => 'status_detail.label',
             ],
 
             [
@@ -51,7 +50,6 @@ class FeatureRequestListService extends ListGenerator
                 'label' => trans('supportCenter.feature.props.replies_count'),
                 'sortable' => false,
                 'visibility' => true,
-                // 'print_label' => 'status_detail.label',
             ],
             [
                 'key' => 'createdAt',
@@ -72,7 +70,7 @@ class FeatureRequestListService extends ListGenerator
     public function filter(Request $request): Builder
     {
         $query = FeatureRequest::query()
-            ->with(['featureRequestReplays', 'tenant:id,name'])
+            ->with(['featureRequestReplies', 'tenant:id,name'])
             ->filter([
                 'App\QueryFilters\LikeMatch:title',
                 'App\QueryFilters\LikeMatch:type',

@@ -6,6 +6,7 @@ use App\Concerns\HasFilter;
 use App\Concerns\HasMeta;
 use App\Concerns\HasParent;
 use App\Concerns\HasUuid;
+use App\Models\SupportCenter\FeatureRequestReply;
 use App\Models\Tenant;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -26,9 +27,9 @@ class FeatureRequest extends Model
         'config' => 'array',
     ];
 
-    public function featureRequestReplays()
+    public function featureRequestReplies()
     {
-        return $this->hasMany(FeatureRequestReplay::class);
+        return $this->hasMany(FeatureRequestReply::class);
     }
 
     public function tenant()

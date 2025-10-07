@@ -23,7 +23,7 @@ return [
     'item_number' => ':attribute #:number',
     'existing' => 'Existing :attribute',
     'add' => 'Add :attribute',
-    'replay' => 'Replay :attribute',
+    'replay' => 'Reply :attribute',
     'export' => 'Export :attribute',
     'bulk' => 'Bulk :attribute',
     'bulk_print' => 'Bulk Print :attribute',

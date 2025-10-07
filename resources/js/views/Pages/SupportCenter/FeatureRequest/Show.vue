@@ -54,15 +54,15 @@
                     </template>
                 </BaseCard>
 
-                <BaseCard class="mt-6" v-if="perform('feature-request:view-replay') && featureRequest.uuid">
+                <BaseCard class="mt-6" v-if="perform('feature-request:view-reply') && featureRequest.uuid">
                     <template #title>
-                        {{ $trans('supportCenter.feature.replies') }}
+                        {{ $trans('supportCenter.feature.reply.replies') }}
                     </template>
 
                     <div class="space-y-4">
                         <div v-if="!featureRequest.replies || featureRequest.replies.length === 0"
                             class="text-center py-8 text-gray-500">
-                            {{ $trans('supportCenter.feature.no_reply') }}
+                            {{ $trans('supportCenter.feature.reply.no_reply') }}
                         </div>
 
                         <div v-else
@@ -88,13 +88,13 @@
                                                 {{ reply.createdAt?.formatted || reply.created_at }}
                                             </span>
 
-                                            <BaseButton v-if="perform('feature-request:update-replay')" size="xs"
+                                            <BaseButton v-if="perform('feature-request:update-reply')" size="xs"
                                                 :roundedFull="false" design="info" @click="startEditing(reply)">
                                                 <i class="fas fa-edit"></i>
                                             </BaseButton>
 
                                             <BaseButton size="xs" :roundedFull="false" design="danger"
-                                                v-if="perform('feature-request:remove-replay')"
+                                                v-if="perform('feature-request:remove-reply')"
                                                 @click="removeReply(reply.uuid)">
                                                 <i class="fas fa-trash"></i>
                                             </BaseButton>
@@ -112,11 +112,11 @@
                                     dark:focus:border-gray-200 dark:focus:ring-gray-700 resize-none"></textarea>
                                         <div class="flex justify-end space-x-2">
                                             <BaseButton size="sm" design="secondary" @click="cancelEdit">
-                                                {{ $trans('supportCenter.feature.replay.cancel') }}
+                                                {{ $trans('supportCenter.feature.reply.cancel') }}
                                             </BaseButton>
                                             <BaseButton size="sm" design="primary"
                                                 @click.prevent="updateReply(reply.uuid)">
-                                                {{ $trans('supportCenter.feature.replay.update') }}
+                                                {{ $trans('supportCenter.feature.reply.update') }}
                                             </BaseButton>
                                         </div>
                                     </div>
@@ -127,14 +127,14 @@
                 </BaseCard>
 
                 <BaseCard class="mt-6" :noPadding="true" :lessPadding="true"
-                    v-if="perform('feature-request:add-replay') && featureRequest.uuid">
+                    v-if="perform('feature-request:add-reply') && featureRequest.uuid">
                     <template #title>
-                        {{ $trans('supportCenter.feature.add_reply') }}
+                        {{ $trans('supportCenter.feature.reply.add_reply') }}
                     </template>
-                    <FormAction :noDataFetch="true" action="replayAdd"
-                        :submitText="$trans('supportCenter.feature.add_reply')" :stayOn="true" :pre-requisites="true"
-                        :init-url="initUrl" :init-form="initForm" :form="form" @submitted="fetchSubmitted"
-                        @set-pre-requisites="setPreRequisites">
+                    <FormAction :noDataFetch="true" action="replyAdd"
+                        :submitText="$trans('supportCenter.feature.reply.add_reply')" :stayOn="true"
+                        :pre-requisites="true" :init-url="initUrl" :init-form="initForm" :form="form"
+                        @submitted="fetchSubmitted" @set-pre-requisites="setPreRequisites">
                         <div class="grid grid-cols-2 gap-6">
                             <div class="col-span-2 ">
                                 <BaseTextarea :showCharCount="true" v-model="form.message"
@@ -264,7 +264,7 @@ const updateReply = (uuid) => {
     }
 
     store
-        .dispatch(`${initUrl}updateReplay`, {
+        .dispatch(`${initUrl}updateReply`, {
             uuid: uuid,
             form: formReplay,
         })
@@ -280,7 +280,7 @@ const updateReply = (uuid) => {
 }
 
 const removeReply = async (uuid) => {
-    if (!perform('feature-request:remove-replay')) {
+    if (!perform('feature-request:remove-reply')) {
         toast.info($trans('supportCenter.do_permission'))
         return
     }

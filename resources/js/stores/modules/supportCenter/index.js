@@ -9,9 +9,7 @@ const supportCenter = {
         featureRequest
     },
     mutations: {},
-    actions: {
-        // replayAdd: featureRequest.actions.replayAdd,
-    },
+    actions: {},
     getters: {},
 }
 export default supportCenter

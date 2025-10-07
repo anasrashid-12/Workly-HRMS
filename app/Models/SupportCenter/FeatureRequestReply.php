@@ -11,11 +11,11 @@ use Illuminate\Database\Eloquent\Model;
 use Spatie\Activitylog\LogOptions;
 use Spatie\Activitylog\Traits\LogsActivity;
 
-class FeatureRequestReplay extends Model
+class FeatureRequestReply extends Model
 {
     use HasFactory, HasFilter, HasMeta, HasUuid, LogsActivity;
 
-    protected $table = 'feature_request_replays';
+    protected $table = 'feature_request_replies';
 
     protected $guarded = [];
 
@@ -32,7 +32,7 @@ class FeatureRequestReplay extends Model
     public function getActivitylogOptions(): LogOptions
     {
         return LogOptions::defaults()
-            ->useLogName('feature_requests')
+            ->useLogName('feature_request_replies')
             ->logAll()
             ->logExcept(['updated_at'])
             ->logOnlyDirty();

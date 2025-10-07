@@ -28,8 +28,8 @@ class FeatureRequestResource extends JsonResource
             ? Str::words($this->message, 10, '...')
             : $this->message,
             'status' => FeatureRequestStatus::getDetail($this->status),
-            'replies_count' => $this->featureRequestReplays()->count(),
-            'replies' => $this->featureRequestReplays()
+            'replies_count' => $this->featureRequestReplies()->count(),
+            'replies' => $this->featureRequestReplies()
                 ->orderBy('created_at', 'desc')
                 ->get()
                 ->map(fn ($reply) => [

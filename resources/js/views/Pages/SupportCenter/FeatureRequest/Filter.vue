@@ -1,6 +1,5 @@
 <template>
-    <FilterForm :init-url="initUrl" :init-form="initForm" :form="form" @hide="emit('hide')" :pre-requisites="true"
-        @set-pre-requisites="setPreRequisites">
+    <FilterForm :init-url="initUrl" :init-form="initForm" :form="form" @hide="emit('hide')">
         <div class="grid grid-cols-3 gap-6">
             <div class="col-span-3 sm:col-span-1">
                 <BaseInput v-model="form.title" type="text" name="name"
@@ -40,9 +39,6 @@ const initForm = {
 const initUrl = 'supportCenter/featureRequest/'
 const form = reactive({ ...initForm })
 
-const setPreRequisites = (data) => {
-    Object.assign(preRequisites, data)
-}
 const state = reactive({
     types: props.preRequisites.types,
     statuses: props.preRequisites.statuses,

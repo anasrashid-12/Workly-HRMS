@@ -5,20 +5,12 @@ namespace App\Services\SupportCenter;
 use App\Enums\SupportCenter\FeatureRequestStatus;
 use App\Enums\SupportCenter\FeatureRequestType;
 use App\Models\SupportCenter\FeatureRequest;
-use App\Models\SupportCenter\FeatureRequestReplay;
+use App\Models\SupportCenter\FeatureRequestReply;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
 
 class FeatureRequestService
 {
-    /**
-     * Create a new class instance.
-     */
-    public function __construct()
-    {
-        //
-    }
-
     public function preRequisite(): array
     {
         $types = FeatureRequestType::getOptions();
@@ -38,7 +30,6 @@ class FeatureRequestService
 
     public function getFeatureByUuid(string $uuid): FeatureRequest
     {
-
         $featureRequest = FeatureRequest::where('uuid', $uuid)->first();
 
         if (! $featureRequest) {
@@ -61,7 +52,7 @@ class FeatureRequestService
         \DB::commit();
     }
 
-    public function replayAdd(Request $request, FeatureRequest $featureRequest): void
+    public function addReply(Request $request, FeatureRequest $featureRequest): void
     {
         \DB::beginTransaction();
 
@@ -69,7 +60,7 @@ class FeatureRequestService
             'message' => ['required', 'string', 'max:1000'],
         ]);
 
-        $featureRequest->featureRequestReplays()->create([
+        $featureRequest->featureRequestReplies()->create([
             'message' => $request->message,
             'user_id' => auth()->id() ?? null,
             'tenant_id' => $featureRequest->tenant_id ?? null,
@@ -79,7 +70,7 @@ class FeatureRequestService
         \DB::commit();
     }
 
-    public function updateReply(Request $request, FeatureRequestReplay $featureRequestReplay)
+    public function updateReply(Request $request, FeatureRequestReply $featureRequestReply)
     {
         \DB::beginTransaction();
 
@@ -87,7 +78,7 @@ class FeatureRequestService
             'message' => ['required', 'string', 'max:1000'],
         ]);
 
-        $featureRequestReplay->update([
+        $featureRequestReply->update([
             'message' => $request->message,
             'updated_by' => auth()->id(),
         ]);
@@ -95,7 +86,7 @@ class FeatureRequestService
         \DB::commit();
     }
 
-    public function removeReply(FeatureRequestReplay $reply): void
+    public function removeReply(FeatureRequestReply $reply): void
     {
         \DB::beginTransaction();
 
@@ -106,7 +97,7 @@ class FeatureRequestService
 
     public function getReplyByUuid(string $uuid)
     {
-        $reply = FeatureRequestReplay::where('uuid', $uuid)->first();
+        $reply = FeatureRequestReply::where('uuid', $uuid)->first();
 
         if (! $reply) {
             throw ValidationException::withMessages(['message' => trans('global.record', ['attribute' => trans('supportCenter.feature.replay.not_found')])]);

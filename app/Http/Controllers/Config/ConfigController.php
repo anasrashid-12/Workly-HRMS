@@ -36,7 +36,6 @@ class ConfigController extends Controller
      */
     public function preRequisite(Request $request, ConfigService $service)
     {
-
         return response()->ok($service->getPreRequisite($request));
     }
 
