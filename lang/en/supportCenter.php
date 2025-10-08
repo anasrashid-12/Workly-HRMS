@@ -42,7 +42,12 @@ return [
         ],
         'statuses' => [
             'pending' => 'Pending',
-            'checked' => 'Checked',
+            'in_progress' => 'In Progress',
+            'scheduled' => 'Scheduled',
+            'in_queue' => 'In Queue',
+            'completed' => 'Completed',
+            'hold' => 'Hold',
+            'planed' => 'Planed',
             'rejected' => 'Rejected',
         ],
 
