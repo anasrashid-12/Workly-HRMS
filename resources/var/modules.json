@@ -5,12 +5,16 @@
         "children": []
     },
     {
-        "name": "supportCenter",
+        "name": "support_center",
         "label": "supportCenter.support_center",
         "children": [
             {
-                "name": "featureRequest",
+                "name": "feature_request",
                 "label": "supportCenter.feature.feature_request"
+            },
+            {
+                "name": "contact_support",
+                "label": "supportCenter.contact.contact_support"
             }
         ]
     }
