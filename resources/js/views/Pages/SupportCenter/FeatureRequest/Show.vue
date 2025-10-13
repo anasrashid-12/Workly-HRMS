@@ -10,12 +10,12 @@
             },
         ]">
         <PageHeaderAction name="FeatureRequest" :title="$trans('supportCenter.feature.feature_request')"
-            :actions="['list']" />
+            :actions="['list']" :dropdownActions="['refresh']" />
     </PageHeader>
 
     <ParentTransition appear :visibility="true">
-        <ShowItem :init-url="initUrl" :uuid="route.params.uuid" @set-item="setItem"
-            @redirect-to="router.push({ name: 'FeatureRequest' })">
+        <ShowItem :refresh="refreshItem" @refreshed="refreshItem = false" :init-url="initUrl" :uuid="route.params.uuid"
+            @set-item="setItem" @redirect-to="router.push({ name: 'FeatureRequest' })">
             <div>
                 <BaseCard v-if="featureRequest.uuid">
                     <template #title>
@@ -156,7 +156,7 @@ export default {
 </script>
 
 <script setup>
-import { reactive, inject, ref } from 'vue'
+import { reactive, inject, ref, onMounted, onBeforeUnmount } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { perform, getFormErrors } from '@core/helpers/action'
 import { remove } from 'lodash';
@@ -170,7 +170,9 @@ const store = useStore()
 const route = useRoute()
 const router = useRouter()
 const $trans = inject("$trans")
+const emitter = inject('emitter')
 
+const refreshItem = ref(false)
 const originalMessage = ref('')
 const editingReplyUuid = ref(null)
 
@@ -301,5 +303,19 @@ const removeReply = async (uuid) => {
             toast.error(error.message)
         })
 }
+
+
+
+const handleListItems = () => {
+    refreshItem.value = true
+}
+
+onMounted(() => {
+    emitter.on('listItems', handleListItems)
+})
+
+onBeforeUnmount(() => {
+    emitter.off('listItems', handleListItems)
+})
 
 </script>
