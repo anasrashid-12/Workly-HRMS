@@ -5,7 +5,7 @@
         "children": []
     },
     {
-        "name": "support_center",
+        "name": "supportCenter",
         "label": "supportCenter.support_center",
         "children": [
             {
