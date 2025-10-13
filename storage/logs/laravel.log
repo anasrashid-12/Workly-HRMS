@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 [2025-10-05 14:37:55] production.DEBUG: 1  
 [2025-10-05 14:52:37] production.ERROR: No application encryption key has been specified. {"user":null,"url":"GET http://frappeos.test","exception":"[object] (Illuminate\\Encryption\\MissingAppKeyException(code: 0): No application encryption key has been specified. at D:\\frappeos\\scripts\\frappeos\\vendor\\laravel\\framework\\src\\Illuminate\\Encryption\\EncryptionServiceProvider.php:83)
 [stacktrace]
@@ -4940,3 +4941,116 @@ Did you mean one of these?
 #76 D:\\frappeos\\scripts\\frappeos\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #77 {main}
 "} 
+=======
+[2025-09-15 12:16:40] production.DEBUG: array (
+  'favicon' => 'http://frappeos.test/images/favicon.png',
+  'logo' => 'http://frappeos.test/images/logo.png',
+  'logo_light' => 'http://frappeos.test/images/logo-light.png',
+  'icon' => 'http://frappeos.test/images/icon.png',
+  'icon_light' => 'http://frappeos.test/images/icon-light.png',
+  'guest_background' => 'http://frappeos.test/images/guest-background.webp',
+  'guest_full_page_background' => 'http://frappeos.test/images/guest-background.webp',
+)  
+[2025-09-15 12:19:38] production.DEBUG: array (
+  'favicon' => 'http://frappeos.test/images/favicon.png',
+  'logo' => 'http://frappeos.test/images/logo.png',
+  'logo_light' => 'http://frappeos.test/images/logo-light.png',
+  'icon' => 'http://frappeos.test/images/icon.png',
+  'icon_light' => 'http://frappeos.test/images/icon-light.png',
+  'guest_background' => 'http://frappeos.test/images/guest-background.webp',
+  'guest_full_page_background' => 'http://frappeos.test/images/guest-background.webp',
+)  
+[2025-09-15 12:19:42] production.DEBUG: array (
+  'favicon' => 'http://frappeos.test/images/favicon.png',
+  'logo' => 'http://frappeos.test/images/logo.png',
+  'logo_light' => 'http://frappeos.test/images/logo-light.png',
+  'icon' => 'http://frappeos.test/images/icon.png',
+  'icon_light' => 'http://frappeos.test/images/icon-light.png',
+  'guest_background' => 'http://frappeos.test/images/guest-background.webp',
+  'guest_full_page_background' => 'http://frappeos.test/images/guest-background.webp',
+)  
+[2025-09-15 12:20:18] production.DEBUG: array (
+  'favicon' => 'http://frappeos.test/images/favicon.png',
+  'logo' => 'http://frappeos.test/images/logo.png',
+  'logo_light' => 'http://frappeos.test/images/logo-light.png',
+  'icon' => 'http://frappeos.test/images/icon.png',
+  'icon_light' => 'http://frappeos.test/images/icon-light.png',
+  'guest_background' => 'http://frappeos.test/images/guest-background.webp',
+  'guest_full_page_background' => 'http://frappeos.test/images/guest-background.webp',
+)  
+[2025-09-15 12:20:18] production.DEBUG: User Info {"user":{"App\\Models\\User":{"id":1,"uuid":"88f20ae7-d851-425f-80c1-26ca3a1e4ef2","name":"Super Admin","email":"sadmin@frappeos.com","username":"safrappeos","email_verified_at":"2025-06-23 02:17:16","status":"activated","preference":{"layout":{"display":"light","sidebar":"pinned"},"system":{"locale":"en","timezone":"Asia/Kolkata","date_format":"MMMM D, YYYY","time_format":"h:mm A"}},"meta":{"is_default":true},"created_at":"2025-06-23T02:17:16.000000Z","updated_at":"2025-06-23T03:49:06.000000Z"}},"ip":"::1"} 
+[2025-09-15 12:20:19] production.DEBUG: array (
+  'favicon' => 'http://frappeos.test/images/favicon.png',
+  'logo' => 'http://frappeos.test/images/logo.png',
+  'logo_light' => 'http://frappeos.test/images/logo-light.png',
+  'icon' => 'http://frappeos.test/images/icon.png',
+  'icon_light' => 'http://frappeos.test/images/icon-light.png',
+  'guest_background' => 'http://frappeos.test/images/guest-background.webp',
+  'guest_full_page_background' => 'http://frappeos.test/images/guest-background.webp',
+)  
+[2025-09-15 12:20:19] production.DEBUG: User Info {"user":{"App\\Models\\User":{"id":1,"uuid":"88f20ae7-d851-425f-80c1-26ca3a1e4ef2","name":"Super Admin","email":"sadmin@frappeos.com","username":"safrappeos","email_verified_at":"2025-06-23 02:17:16","status":"activated","preference":{"layout":{"display":"light","sidebar":"pinned"},"system":{"locale":"en","timezone":"Asia/Kolkata","date_format":"MMMM D, YYYY","time_format":"h:mm A"}},"meta":{"is_default":true},"created_at":"2025-06-23T02:17:16.000000Z","updated_at":"2025-06-23T03:49:06.000000Z"}},"ip":"::1"} 
+[2025-09-15 12:20:20] production.DEBUG: array (
+  'favicon' => 'http://frappeos.test/images/favicon.png',
+  'logo' => 'http://frappeos.test/images/logo.png',
+  'logo_light' => 'http://frappeos.test/images/logo-light.png',
+  'icon' => 'http://frappeos.test/images/icon.png',
+  'icon_light' => 'http://frappeos.test/images/icon-light.png',
+  'guest_background' => 'http://frappeos.test/images/guest-background.webp',
+  'guest_full_page_background' => 'http://frappeos.test/images/guest-background.webp',
+)  
+[2025-09-15 12:20:20] production.DEBUG: User Info {"user":{"App\\Models\\User":{"id":1,"uuid":"88f20ae7-d851-425f-80c1-26ca3a1e4ef2","name":"Super Admin","email":"sadmin@frappeos.com","username":"safrappeos","email_verified_at":"2025-06-23 02:17:16","status":"activated","preference":{"layout":{"display":"light","sidebar":"pinned"},"system":{"locale":"en","timezone":"Asia/Kolkata","date_format":"MMMM D, YYYY","time_format":"h:mm A"}},"meta":{"is_default":true},"created_at":"2025-06-23T02:17:16.000000Z","updated_at":"2025-06-23T03:49:06.000000Z"}},"ip":"::1"} 
+[2025-09-15 12:22:12] production.DEBUG: array (
+  'favicon' => 'http://frappeos.test/images/favicon.png',
+  'logo' => 'http://frappeos.test/images/logo.png',
+  'logo_light' => 'http://frappeos.test/images/logo-light.png',
+  'icon' => 'http://frappeos.test/images/icon.png',
+  'icon_light' => 'http://frappeos.test/images/icon-light.png',
+  'guest_background' => 'http://frappeos.test/images/guest-background.webp',
+  'guest_full_page_background' => 'http://frappeos.test/images/guest-background.webp',
+)  
+[2025-09-15 12:22:13] production.DEBUG: User Info {"user":{"App\\Models\\User":{"id":1,"uuid":"88f20ae7-d851-425f-80c1-26ca3a1e4ef2","name":"Super Admin","email":"sadmin@frappeos.com","username":"safrappeos","email_verified_at":"2025-06-23 02:17:16","status":"activated","preference":{"layout":{"display":"light","sidebar":"pinned"},"system":{"locale":"en","timezone":"Asia/Kolkata","date_format":"MMMM D, YYYY","time_format":"h:mm A"}},"meta":{"is_default":true},"created_at":"2025-06-23T02:17:16.000000Z","updated_at":"2025-06-23T03:49:06.000000Z"}},"ip":"::1"} 
+[2025-09-15 12:22:13] production.DEBUG: array (
+  'favicon' => 'http://frappeos.test/images/favicon.png',
+  'logo' => 'http://frappeos.test/images/logo.png',
+  'logo_light' => 'http://frappeos.test/images/logo-light.png',
+  'icon' => 'http://frappeos.test/images/icon.png',
+  'icon_light' => 'http://frappeos.test/images/icon-light.png',
+  'guest_background' => 'http://frappeos.test/images/guest-background.webp',
+  'guest_full_page_background' => 'http://frappeos.test/images/guest-background.webp',
+)  
+[2025-09-15 12:22:13] production.DEBUG: User Info {"user":{"App\\Models\\User":{"id":1,"uuid":"88f20ae7-d851-425f-80c1-26ca3a1e4ef2","name":"Super Admin","email":"sadmin@frappeos.com","username":"safrappeos","email_verified_at":"2025-06-23 02:17:16","status":"activated","preference":{"layout":{"display":"light","sidebar":"pinned"},"system":{"locale":"en","timezone":"Asia/Kolkata","date_format":"MMMM D, YYYY","time_format":"h:mm A"}},"meta":{"is_default":true},"created_at":"2025-06-23T02:17:16.000000Z","updated_at":"2025-06-23T03:49:06.000000Z"}},"ip":"::1"} 
+[2025-09-15 12:22:14] production.DEBUG: array (
+  'favicon' => 'http://frappeos.test/images/favicon.png',
+  'logo' => 'http://frappeos.test/images/logo.png',
+  'logo_light' => 'http://frappeos.test/images/logo-light.png',
+  'icon' => 'http://frappeos.test/images/icon.png',
+  'icon_light' => 'http://frappeos.test/images/icon-light.png',
+  'guest_background' => 'http://frappeos.test/images/guest-background.webp',
+  'guest_full_page_background' => 'http://frappeos.test/images/guest-background.webp',
+)  
+[2025-09-15 12:22:14] production.DEBUG: User Info {"user":{"App\\Models\\User":{"id":1,"uuid":"88f20ae7-d851-425f-80c1-26ca3a1e4ef2","name":"Super Admin","email":"sadmin@frappeos.com","username":"safrappeos","email_verified_at":"2025-06-23 02:17:16","status":"activated","preference":{"layout":{"display":"light","sidebar":"pinned"},"system":{"locale":"en","timezone":"Asia/Kolkata","date_format":"MMMM D, YYYY","time_format":"h:mm A"}},"meta":{"is_default":true},"created_at":"2025-06-23T02:17:16.000000Z","updated_at":"2025-06-23T03:49:06.000000Z"}},"ip":"::1"} 
+[2025-09-15 13:26:26] production.DEBUG: User Info {"user":{"App\\Models\\User":{"id":1,"uuid":"88f20ae7-d851-425f-80c1-26ca3a1e4ef2","name":"Super Admin","email":"sadmin@frappeos.com","username":"safrappeos","email_verified_at":"2025-06-23 02:17:16","status":"activated","preference":{"layout":{"display":"light","sidebar":"pinned"},"system":{"locale":"en","timezone":"Asia/Kolkata","date_format":"MMMM D, YYYY","time_format":"h:mm A"}},"meta":{"is_default":true},"created_at":"2025-06-23T02:17:16.000000Z","updated_at":"2025-06-23T03:49:06.000000Z"}},"ip":"::1"} 
+[2025-09-15 13:35:04] production.DEBUG: User Info {"user":{"App\\Models\\User":{"id":1,"uuid":"88f20ae7-d851-425f-80c1-26ca3a1e4ef2","name":"Super Admin","email":"sadmin@frappeos.com","username":"safrappeos","email_verified_at":"2025-06-23 02:17:16","status":"activated","preference":{"layout":{"display":"light","sidebar":"pinned"},"system":{"locale":"en","timezone":"Asia/Kolkata","date_format":"MMMM D, YYYY","time_format":"h:mm A"}},"meta":{"is_default":true},"created_at":"2025-06-23T02:17:16.000000Z","updated_at":"2025-06-23T03:49:06.000000Z"}},"ip":"::1"} 
+[2025-09-15 13:35:06] production.DEBUG: User Info {"user":{"App\\Models\\User":{"id":1,"uuid":"88f20ae7-d851-425f-80c1-26ca3a1e4ef2","name":"Super Admin","email":"sadmin@frappeos.com","username":"safrappeos","email_verified_at":"2025-06-23 02:17:16","status":"activated","preference":{"layout":{"display":"light","sidebar":"pinned"},"system":{"locale":"en","timezone":"Asia/Kolkata","date_format":"MMMM D, YYYY","time_format":"h:mm A"}},"meta":{"is_default":true},"created_at":"2025-06-23T02:17:16.000000Z","updated_at":"2025-06-23T03:49:06.000000Z"}},"ip":"::1"} 
+[2025-09-15 13:35:07] production.DEBUG: User Info {"user":{"App\\Models\\User":{"id":1,"uuid":"88f20ae7-d851-425f-80c1-26ca3a1e4ef2","name":"Super Admin","email":"sadmin@frappeos.com","username":"safrappeos","email_verified_at":"2025-06-23 02:17:16","status":"activated","preference":{"layout":{"display":"light","sidebar":"pinned"},"system":{"locale":"en","timezone":"Asia/Kolkata","date_format":"MMMM D, YYYY","time_format":"h:mm A"}},"meta":{"is_default":true},"created_at":"2025-06-23T02:17:16.000000Z","updated_at":"2025-06-23T03:49:06.000000Z"}},"ip":"::1"} 
+[2025-09-15 13:40:28] production.DEBUG: User Info {"user":{"App\\Models\\User":{"id":1,"uuid":"88f20ae7-d851-425f-80c1-26ca3a1e4ef2","name":"Super Admin","email":"sadmin@frappeos.com","username":"safrappeos","email_verified_at":"2025-06-23 02:17:16","status":"activated","preference":{"layout":{"display":"light","sidebar":"pinned"},"system":{"locale":"en","timezone":"Asia/Kolkata","date_format":"MMMM D, YYYY","time_format":"h:mm A"}},"meta":{"is_default":true},"created_at":"2025-06-23T02:17:16.000000Z","updated_at":"2025-06-23T03:49:06.000000Z"}},"ip":"::1"} 
+[2025-09-15 13:40:40] production.DEBUG: User Info {"user":{"App\\Models\\User":{"id":1,"uuid":"88f20ae7-d851-425f-80c1-26ca3a1e4ef2","name":"Super Admin","email":"sadmin@frappeos.com","username":"safrappeos","email_verified_at":"2025-06-23 02:17:16","status":"activated","preference":{"layout":{"display":"light","sidebar":"pinned"},"system":{"locale":"en","timezone":"Asia/Kolkata","date_format":"MMMM D, YYYY","time_format":"h:mm A"}},"meta":{"is_default":true},"created_at":"2025-06-23T02:17:16.000000Z","updated_at":"2025-06-23T03:49:06.000000Z"}},"ip":"::1"} 
+[2025-09-15 13:41:24] production.DEBUG: User Info {"user":{"App\\Models\\User":{"id":1,"uuid":"88f20ae7-d851-425f-80c1-26ca3a1e4ef2","name":"Super Admin","email":"sadmin@frappeos.com","username":"safrappeos","email_verified_at":"2025-06-23 02:17:16","status":"activated","preference":{"layout":{"display":"light","sidebar":"pinned"},"system":{"locale":"en","timezone":"Asia/Kolkata","date_format":"MMMM D, YYYY","time_format":"h:mm A"}},"meta":{"is_default":true},"created_at":"2025-06-23T02:17:16.000000Z","updated_at":"2025-09-15T13:40:55.000000Z"}},"ip":"::1"} 
+[2025-09-15 13:42:41] production.DEBUG: User Info {"user":{"App\\Models\\User":{"id":1,"uuid":"88f20ae7-d851-425f-80c1-26ca3a1e4ef2","name":"Super Admin","email":"sadmin@frappeos.com","username":"safrappeos","email_verified_at":"2025-06-23 02:17:16","status":"activated","preference":{"layout":{"display":"light","sidebar":"pinned"},"system":{"locale":"en","timezone":"Asia/Kolkata","date_format":"MMMM D, YYYY","time_format":"h:mm A"}},"meta":{"is_default":true},"created_at":"2025-06-23T02:17:16.000000Z","updated_at":"2025-09-15T13:40:55.000000Z"}},"ip":"::1"} 
+[2025-09-15 13:43:51] production.INFO: Broadcasting [test.app.notification.event] on channels [private-users.88f20ae7-d851-425f-80c1-26ca3a1e4ef2] with payload:
+{
+    "uuid": "88f20ae7-d851-425f-80c1-26ca3a1e4ef2",
+    "socket": null
+}  
+[2025-09-15 13:59:29] production.DEBUG: User Info {"user":{"App\\Models\\User":{"id":1,"uuid":"88f20ae7-d851-425f-80c1-26ca3a1e4ef2","name":"Super Admin","email":"sadmin@frappeos.com","username":"safrappeos","email_verified_at":"2025-06-23 02:17:16","status":"activated","preference":{"layout":{"display":"light","sidebar":"pinned"},"system":{"locale":"en","timezone":"Asia/Kolkata","date_format":"MMMM D, YYYY","time_format":"h:mm A"}},"meta":{"is_default":true},"created_at":"2025-06-23T02:17:16.000000Z","updated_at":"2025-09-15T13:40:55.000000Z"}},"ip":"::1"} 
+[2025-09-15 14:19:00] production.DEBUG: User Info {"user":{"App\\Models\\User":{"id":1,"uuid":"88f20ae7-d851-425f-80c1-26ca3a1e4ef2","name":"Super Admin","email":"sadmin@frappeos.com","username":"safrappeos","email_verified_at":"2025-06-23 02:17:16","status":"activated","preference":{"layout":{"display":"light","sidebar":"pinned"},"system":{"locale":"en","timezone":"Asia/Kolkata","date_format":"MMMM D, YYYY","time_format":"h:mm A"}},"meta":{"is_default":true},"created_at":"2025-06-23T02:17:16.000000Z","updated_at":"2025-09-15T13:40:55.000000Z"}},"ip":"::1"} 
+[2025-09-15 14:19:03] production.DEBUG: User Info {"user":{"App\\Models\\User":{"id":1,"uuid":"88f20ae7-d851-425f-80c1-26ca3a1e4ef2","name":"Super Admin","email":"sadmin@frappeos.com","username":"safrappeos","email_verified_at":"2025-06-23 02:17:16","status":"activated","preference":{"layout":{"display":"light","sidebar":"pinned"},"system":{"locale":"en","timezone":"Asia/Kolkata","date_format":"MMMM D, YYYY","time_format":"h:mm A"}},"meta":{"is_default":true},"created_at":"2025-06-23T02:17:16.000000Z","updated_at":"2025-09-15T13:40:55.000000Z"}},"ip":"::1"} 
+[2025-09-15 14:19:16] production.DEBUG: User Info {"user":{"App\\Models\\User":{"id":1,"uuid":"88f20ae7-d851-425f-80c1-26ca3a1e4ef2","name":"Super Admin","email":"sadmin@frappeos.com","username":"safrappeos","email_verified_at":"2025-06-23 02:17:16","status":"activated","preference":{"layout":{"display":"dark","sidebar":"pinned"},"system":{"locale":"en","timezone":"Asia/Kolkata","date_format":"MMMM D, YYYY","time_format":"h:mm A"}},"meta":{"is_default":true},"created_at":"2025-06-23T02:17:16.000000Z","updated_at":"2025-09-15T14:19:08.000000Z"}},"ip":"::1"} 
+[2025-09-15 14:19:17] production.DEBUG: User Info {"user":{"App\\Models\\User":{"id":1,"uuid":"88f20ae7-d851-425f-80c1-26ca3a1e4ef2","name":"Super Admin","email":"sadmin@frappeos.com","username":"safrappeos","email_verified_at":"2025-06-23 02:17:16","status":"activated","preference":{"layout":{"display":"dark","sidebar":"pinned"},"system":{"locale":"en","timezone":"Asia/Kolkata","date_format":"MMMM D, YYYY","time_format":"h:mm A"}},"meta":{"is_default":true},"created_at":"2025-06-23T02:17:16.000000Z","updated_at":"2025-09-15T14:19:08.000000Z"}},"ip":"::1"} 
+[2025-09-15 14:19:39] production.DEBUG: User Info {"user":{"App\\Models\\User":{"id":1,"uuid":"88f20ae7-d851-425f-80c1-26ca3a1e4ef2","name":"Super Admin","email":"sadmin@frappeos.com","username":"safrappeos","email_verified_at":"2025-06-23 02:17:16","status":"activated","preference":{"layout":{"display":"dark","sidebar":"pinned"},"system":{"locale":"en","timezone":"Asia/Kolkata","date_format":"MMMM D, YYYY","time_format":"h:mm A"}},"meta":{"is_default":true},"created_at":"2025-06-23T02:17:16.000000Z","updated_at":"2025-09-15T14:19:08.000000Z"}},"ip":"::1"} 
+[2025-09-15 14:24:06] production.DEBUG: User Info {"user":{"App\\Models\\User":{"id":1,"uuid":"88f20ae7-d851-425f-80c1-26ca3a1e4ef2","name":"Super Admin","email":"sadmin@frappeos.com","username":"safrappeos","email_verified_at":"2025-06-23 02:17:16","status":"activated","preference":{"layout":{"display":"dark","sidebar":"pinned"},"system":{"locale":"en","timezone":"Asia/Kolkata","date_format":"MMMM D, YYYY","time_format":"h:mm A"}},"meta":{"is_default":true},"created_at":"2025-06-23T02:17:16.000000Z","updated_at":"2025-09-15T14:19:08.000000Z"}},"ip":"::1"} 
+[2025-09-15 14:24:36] production.DEBUG: User Info {"user":{"App\\Models\\User":{"id":1,"uuid":"88f20ae7-d851-425f-80c1-26ca3a1e4ef2","name":"Super Admin","email":"sadmin@frappeos.com","username":"safrappeos","email_verified_at":"2025-06-23 02:17:16","status":"activated","preference":{"layout":{"display":"dark","sidebar":"pinned"},"system":{"locale":"en","timezone":"Asia/Kolkata","date_format":"MMMM D, YYYY","time_format":"h:mm A"}},"meta":{"is_default":true},"created_at":"2025-06-23T02:17:16.000000Z","updated_at":"2025-09-15T14:19:08.000000Z"}},"ip":"::1"} 
+[2025-09-15 14:26:28] production.DEBUG: User Info {"user":{"App\\Models\\User":{"id":1,"uuid":"88f20ae7-d851-425f-80c1-26ca3a1e4ef2","name":"Super Admin","email":"sadmin@frappeos.com","username":"safrappeos","email_verified_at":"2025-06-23 02:17:16","status":"activated","preference":{"layout":{"display":"dark","sidebar":"pinned"},"system":{"locale":"en","timezone":"Asia/Kolkata","date_format":"MMMM D, YYYY","time_format":"h:mm A"}},"meta":{"is_default":true},"created_at":"2025-06-23T02:17:16.000000Z","updated_at":"2025-09-15T14:19:08.000000Z"}},"ip":"::1"} 
+[2025-10-13 07:09:54] production.DEBUG: User Info {"user":{"App\\Models\\User":{"id":2,"uuid":"a0af52a6-ad7a-40ce-a65c-5ade6458ef31","name":"manik","email":"manik@gmail.com","username":"manikahamed","email_verified_at":null,"status":"activated","preference":null,"meta":null,"created_at":"2025-10-03T14:48:53.000000Z","updated_at":"2025-10-13T05:11:02.000000Z"}},"ip":"::1"} 
+lkata","date_format":"MMMM D, YYYY","time_format":"h:mm A"}},"meta":{"is_default":true},"created_at":"2025-06-23T02:17:16.000000Z","updated_at":"2025-10-06T12:37:01.000000Z"}},"ip":"::1"} 
+>>>>>>> main
