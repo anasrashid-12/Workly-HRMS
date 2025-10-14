@@ -30,6 +30,7 @@ export default [
         meta: {
           trans: 'global.detail',
           label: 'supportCenter.feature.feature_request',
+          permissions: ["feature-request:read"],
         },
         component: () => import('@views/Pages/SupportCenter/FeatureRequest/Show.vue'),
       },
