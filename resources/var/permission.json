@@ -69,6 +69,23 @@
             "query:action": [],
             "query:delete": [],
             "query:export": []
+        },
+        "support_center": {
+            "feature-request:read": ["user"],
+            "feature-request:export": ["user"],
+            "feature-request:view-reply": [],
+            "feature-request:add-reply": [],
+            "feature-request:update-reply": [],
+            "feature-request:remove-reply": [],
+            "feature-request:update-status": [],
+
+            "contact-support:read":[],
+            "contact-support:export": ["user"],
+            "contact-support:view-reply": [],
+            "contact-support:add-reply": [],
+            "contact-support:update-reply": [],
+            "contact-support:remove-reply": [],
+            "contact-support:update-status": []
         }
     }
 }

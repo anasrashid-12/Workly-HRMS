@@ -15,4 +15,10 @@ return [
     'custom_field' => 'Custom Field',
     'template' => 'Template',
     'modules' => 'Modules',
+    'plan' => 'Plan',
+    'query' => 'Query',
+    'subscription' => 'Subscription',
+    'subscriber' => 'Subscriber',
+    'tenant' => 'Tenant',
+    'support_center' => 'Support Center',
 ];

@@ -1,25 +1,17 @@
 <template>
-    <div
-        class="relative space-y-6 lg:col-span-9 lg:px-0"
-        :class="{
-            '': !noContentPadding,
-        }"
-        ref="loadingContainer"
-    >
+    <div class="relative space-y-6 lg:col-span-9 lg:px-0" :class="{
+        '': !noContentPadding,
+    }" ref="loadingContainer">
         <div class="relative" :class="{}">
             <!-- 'shadow sm:rounded-md sm:overflow-hidden': ! noBorder -->
-            <div
-                v-if="$slots.title || $slots.action || foldable"
+            <div v-if="$slots.title || $slots.action || foldable"
                 class="dark:bg-dark-header flex justify-between border-b border-gray-200 bg-white px-4 py-2 dark:border-gray-700"
                 :class="{
                     'sm:rounded-tl-lg sm:rounded-tr-lg': true,
                     'sm:rounded-bl-lg sm:rounded-br-lg': !isContentVisible,
-                }"
-            >
-                <div
-                    v-if="$slots.title"
-                    class="text-base font-semibold leading-7 text-gray-800 dark:text-gray-400 sm:truncate sm:text-lg"
-                >
+                }">
+                <div v-if="$slots.title"
+                    class="text-base font-semibold capitalize leading-7 text-gray-800 dark:text-gray-400 sm:truncate sm:text-lg">
                     <slot name="title"></slot>
                 </div>
                 <div v-if="$slots.action" class="flex items-center text-right">
@@ -27,46 +19,34 @@
                 </div>
                 <div v-if="foldable" class="flex items-center text-right">
                     <span class="cursor-pointer" @click="toggleContent">
-                        <i
-                            class="fas"
-                            :class="
-                                isContentVisible
-                                    ? 'fa-chevron-up'
-                                    : 'fa-chevron-down'
-                            "
-                        ></i>
+                        <i class="fas" :class="isContentVisible
+                                ? 'fa-chevron-up'
+                                : 'fa-chevron-down'
+                            "></i>
                     </span>
                 </div>
             </div>
             <transition name="slide">
-                <div
-                    v-if="isContentVisible"
-                    class="dark:bg-dark-header bg-white"
-                    :class="{
-                        'px-2 sm:p-2': lessPadding,
-                        'px-4 sm:p-6': !lessPadding && !noPadding,
-                        'py-6': !noContentPadding,
-                        'pb-6': bottomContentPadding,
-                        'pt-6': topContentPadding,
-                        'sm:rounded-tl-lg sm:rounded-tr-lg':
-                            !$slots.title && !$slots.action,
-                        'sm:rounded-bl-lg sm:rounded-br-lg':
-                            !$slots.footer && !$slots.progress,
-                    }"
-                >
+                <div v-if="isContentVisible" class="dark:bg-dark-header bg-white" :class="{
+                    'px-2 sm:p-2': lessPadding,
+                    'px-4 sm:p-6': !lessPadding && !noPadding,
+                    'py-6': !noContentPadding,
+                    'pb-6': bottomContentPadding,
+                    'pt-6': topContentPadding,
+                    'sm:rounded-tl-lg sm:rounded-tr-lg':
+                        !$slots.title && !$slots.action,
+                    'sm:rounded-bl-lg sm:rounded-br-lg':
+                        !$slots.footer && !$slots.progress,
+                }">
                     <slot></slot>
                 </div>
             </transition>
-            <div
-                v-if="$slots.footer"
-                class="dark:bg-dark-header bg-white px-4 py-3 text-right sm:rounded-bl-lg sm:rounded-br-lg sm:px-6"
-            >
+            <div v-if="$slots.footer"
+                class="dark:bg-dark-header bg-white px-4 py-3 text-right sm:rounded-bl-lg sm:rounded-br-lg sm:px-6">
                 <slot name="footer"></slot>
             </div>
-            <div
-                v-if="$slots.progress"
-                class="dark:bg-dark-header bg-white text-right sm:rounded-bl-lg sm:rounded-br-lg"
-            >
+            <div v-if="$slots.progress"
+                class="dark:bg-dark-header bg-white text-right sm:rounded-bl-lg sm:rounded-br-lg">
                 <slot name="progress"></slot>
             </div>
         </div>
@@ -153,7 +133,12 @@ watch(isLoading, (value, prevvalue) => {
 .slide-leave-active {
     transition: all 0.2s ease;
 }
-.slide-enter, .slide-leave-to /* .slide-leave-active in <2.1.8 */ {
+
+.slide-enter,
+.slide-leave-to
+
+/* .slide-leave-active in <2.1.8 */
+    {
     transform: translateY(-20px);
     opacity: 0;
 }

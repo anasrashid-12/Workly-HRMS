@@ -1,0 +1,47 @@
+<template>
+    <FilterForm :init-url="initUrl" :init-form="initForm" :form="form" @hide="emit('hide')">
+        <div class="grid grid-cols-3 gap-6">
+            <div class="col-span-3 sm:col-span-1">
+                <BaseInput v-model="form.title" type="text" name="name"
+                    :label="$trans('supportCenter.feature.props.title')" />
+            </div>
+            <div class="col-span-3 sm:col-span-1">
+                <BaseSelect v-model="form.type" name="type" :label="$trans('supportCenter.feature.props.type')"
+                    :options="state.types" label-prop="label" value-prop="value" />
+            </div>
+            <div class="col-span-3 sm:col-span-1">
+                <BaseSelect v-model="form.status" name="status" :label="$trans('supportCenter.feature.props.status')"
+                    :options="state.statuses" label-prop="label" value-prop="value" />
+            </div>
+        </div>
+    </FilterForm>
+</template>
+
+<script setup>
+import { reactive } from 'vue'
+
+const emit = defineEmits(['hide'])
+
+const props = defineProps({
+    preRequisites: {
+        type: Object,
+        default() {
+            return {}
+        },
+    },
+})
+
+const initForm = {
+    title: '',
+    type: '',
+    status: '',
+}
+const initUrl = 'supportCenter/featureRequest/'
+const form = reactive({ ...initForm })
+
+const state = reactive({
+    types: props.preRequisites.types,
+    statuses: props.preRequisites.statuses,
+})
+
+</script>
