@@ -13,7 +13,7 @@ import subscription from "./subscription"
 import subscriber from "./subscriber"
 import query from "./query"
 
-import supportCenter from "./supportCenter";
+import supportCenter from "./supportCenter"
 
 export default [
     ...dashboard,
