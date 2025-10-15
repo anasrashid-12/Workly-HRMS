@@ -7,7 +7,8 @@
 /storage/framework/cache
 /storage/framework/sessions
 /storage/framework/views
-/storage/logs
+/storage/logs/*
+/storage/logs/laravel.log
 .env
 .env.backup
 .env.production
