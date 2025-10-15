@@ -7,7 +7,11 @@
 /storage/framework/cache
 /storage/framework/sessions
 /storage/framework/views
-/storage/logs
+/storage/logs/*
+/storage/logs/laravel.log
+/bootstrap/cache/*.php
+!/bootstrap/cache/.gitkeep
+.DS_Store
 .env
 .env.backup
 .env.production
