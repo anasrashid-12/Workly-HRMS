@@ -10,14 +10,14 @@ use Illuminate\Validation\ValidationException;
 
 class TestMailConnection
 {
-    public function execute(Request $request)
-    {
-        $user = User::first();
-
-        try {
-            $user->notify(new TestNotificationWithoutQueue($user->name));
-        } catch (Exception $e) {
-            throw ValidationException::withMessages(['message' => $e->getMessage()]);
-        }
+  public function execute(Request $request)
+  {
+    $user = User::first();
+    logger(config('mail'));
+    try {
+      // $user->notify(new TestNotificationWithoutQueue($user->name));
+    } catch (Exception $e) {
+      throw ValidationException::withMessages(['message' => $e->getMessage()]);
     }
+  }
 }

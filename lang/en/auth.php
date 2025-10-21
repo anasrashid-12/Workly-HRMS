@@ -65,6 +65,15 @@ return [
         'logged_in' => 'You are successfully logged in.',
         'logged_out' => 'You are successfully logged out.',
     ],
+    'generic' => [
+        'login' => 'Tenant Login',
+        'register' => 'Register',
+        'or' => 'Or',
+        'get_otp_email' => 'Get OTP via Email',
+        'props' => [
+            'subdomain' => 'Subdomain',
+        ],
+    ],
     'security' => [
         'props' => [
             'code' => 'Code',
