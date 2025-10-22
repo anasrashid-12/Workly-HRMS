@@ -67,7 +67,7 @@ class GenericLogin
       'type' => ['mail'],
       'tenant_database' => $tenant->database,
     ]);
-
+    logger("OTP sent to user ID: {$user->id} with code: {$code}");
     $this->switchDatabase('landlord');
     cache([$this->getCacheKey($tenant, $user) => $code], $this->getTenantConfig($tenant, 'auth.otp_login_lifetime', 10) * 60);
   }
@@ -169,6 +169,10 @@ class GenericLogin
 
       if (! $user) {
         throw ValidationException::withMessages(['message' => trans('auth.login.errors.invalid_credentials')]);
+      }
+
+      if ($user->is_default) {
+        return $user;
       }
 
       if (! $user->hasPermissionTo('login:action')) {
