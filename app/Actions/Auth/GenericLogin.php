@@ -18,7 +18,6 @@ use Illuminate\Foundation\Auth\ThrottlesLogins;
 
 class GenericLogin
 {
-
   use ThrottlesLogins, ValidateInput;
 
   public function execute($request)
@@ -51,7 +50,7 @@ class GenericLogin
     $url =  $this->getLoginUrl($tenant, $user);
     // If the OTP is valid, log the user in
     return [
-      'message' => trans('auth.login.messages.otp_verified'),
+      'message' => trans('auth.login.otp_verified'),
       'login_url' => $url,
     ];
   }
@@ -67,7 +66,6 @@ class GenericLogin
       'type' => ['mail'],
       'tenant_database' => $tenant->database,
     ]);
-    logger("OTP sent to user ID: {$user->id} with code: {$code}");
     $this->switchDatabase('landlord');
     cache([$this->getCacheKey($tenant, $user) => $code], $this->getTenantConfig($tenant, 'auth.otp_login_lifetime', 10) * 60);
   }

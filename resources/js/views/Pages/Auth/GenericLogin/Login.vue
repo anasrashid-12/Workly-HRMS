@@ -10,8 +10,7 @@
           :readonly="isOtpSent" />
 
         <BaseInput type="text" leading-icon="fas fa-envelope" v-model="form.email" name="email"
-          :label="$trans('auth.login.props.email_or_username')" v-model:error="formErrors.email"
-          :readonly="isOtpSent" />
+          :label="$trans('auth.login.props.email')" v-model:error="formErrors.email" :readonly="isOtpSent" />
 
         <template v-if="isOtpSent">
           <BaseInput type="text" leading-icon="fas fa-keyboard" v-model="form.otp" name="otp"
@@ -37,8 +36,6 @@ import { useStore } from "vuex"
 import { useRoute, useRouter } from "vue-router"
 import { getFormErrors, getConfig } from "@core/helpers/action"
 
-const route = useRoute()
-const router = useRouter()
 const store = useStore()
 
 const isOtpSent = ref(false);
@@ -59,10 +56,6 @@ const getAction = computed(() => {
 
 const form = reactive({ ...initForm })
 
-const formReset = () => {
-  Object.assign(form, initForm)
-  isOtpSent.value = false;
-}
 onMounted(async () => {
   await store.dispatch("auth/user/setCSRF")
 })
@@ -78,6 +71,5 @@ const afterSubmit = (response) => {
       isOtpSent.value = true;
     }
   }
-  // router.push(route.query.ref ? route.query.ref : { name: "Dashboard" })
 }
 </script>

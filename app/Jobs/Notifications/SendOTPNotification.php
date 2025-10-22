@@ -28,18 +28,22 @@ class SendOTPNotification implements ShouldQueue
 
   public function handle()
   {
-    if (Arr::get($this->params, 'tenant_database')) {
-      (new \App\Actions\Saas\SwitchDatabase)->execute(Arr::get($this->params, 'tenant_database'));
-    }
     try {
-
       $this->setConfig(modules: ['general', 'system', 'social_network', 'notification', 'mail', 'sms', 'whatsapp']);
-
       $templateCode = 'otp';
 
       $type = Arr::get($this->params, 'type', ['mail', 'sms', 'whatsapp', 'push']);
 
-      $templates = Template::query()
+      $templateModel = new Template;
+
+      if (Arr::get($this->params, 'tenant_database', null)) {
+        config([
+          'database.connections.tenant.database' => Arr::get($this->params, 'tenant_database'),
+        ]);
+        $templateModel->setConnection('tenant');
+      }
+
+      $templates = $templateModel->newQuery()
         ->whereCode($templateCode)
         ->whereNotNull('enabled_at')
         ->whereIn('type', $type)
@@ -55,18 +59,28 @@ class SendOTPNotification implements ShouldQueue
       $pushTemplate = $templates->where('type', 'push')->first();
 
       $userId = Arr::get($this->params, 'user_id');
-      logger("Sending OTP to user ID: {$userId}");
 
-      $connection = DB::getDefaultConnection();
-      logger($connection);
+      if ($userId) {
+        $userModel = new User;
+        if (Arr::get($this->params, 'tenant_database', null)) {
+          config([
+            'database.connections.tenant.database' => Arr::get($this->params, 'tenant_database'),
+          ]);
+          $userModel->setConnection('tenant');
+        }
+        $user = $userModel->findOrFail($userId);
+      } else {
+        $user = null;
+      }
 
-      $user = $userId ? User::query()->findOrFail($userId) : null;
+
+
+      // $user = $userId ? User::when(Arr::get($this->params, 'tenant_database', null), fn($q) => $q->on('tenant'))->query()->findOrFail($userId) : null;
       $variables = [
         'name' => $user?->name ?? Arr::get($this->params, 'name'),
         'code' => Arr::get($this->params, 'code'),
         'token_lifetime' => Arr::get($this->params, 'token_lifetime', 30),
       ];
-
 
       if ($mailTemplate) {
         (new SendMailTemplate)->execute(
@@ -99,9 +113,6 @@ class SendOTPNotification implements ShouldQueue
         // send push
       }
     } finally {
-      if (DB::getDefaultConnection() !== 'landlord') {
-        (new \App\Actions\Saas\SwitchDatabase)->execute('landlord');
-      }
     }
   }
 }
