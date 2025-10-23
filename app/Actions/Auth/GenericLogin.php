@@ -129,7 +129,7 @@ class GenericLogin
       $tenant->save();
     }
 
-
+    $isExpired = false;
     if (! $tenant->is_trial && $tenant->expiry_date->value && $tenant->expiry_date->value < today()->toDateString()) {
       $isExpired = true;
     }
