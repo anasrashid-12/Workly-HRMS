@@ -13,7 +13,6 @@ class TestMailConnection
   public function execute(Request $request)
   {
     $user = User::first();
-    logger(config('mail'));
     try {
       // $user->notify(new TestNotificationWithoutQueue($user->name));
     } catch (Exception $e) {
