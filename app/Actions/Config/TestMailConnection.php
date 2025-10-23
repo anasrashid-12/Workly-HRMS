@@ -14,7 +14,7 @@ class TestMailConnection
   {
     $user = User::first();
     try {
-      // $user->notify(new TestNotificationWithoutQueue($user->name));
+      $user->notify(new TestNotificationWithoutQueue($user->name));
     } catch (Exception $e) {
       throw ValidationException::withMessages(['message' => $e->getMessage()]);
     }
