@@ -22,7 +22,7 @@ class TenantLoginController extends Controller
 
     $domainName = Arr::get(parse_url(config('app.url')), 'host');
 
-    $subdomain = 'http://' . $tenant->domain . '.' . $domainName;
+    $subdomain = 'https://' . $tenant->domain . '.' . $domainName;
 
     $token = (string) Str::uuid();
     $tenant->setMeta([
