@@ -32,8 +32,6 @@ const genericLogin = {
           return response
         })
         .catch((error) => {
-          console.log(error);
-
           commit("SET_FORM_ERRORS", Form.getErrors(error))
           throw error
         })
