@@ -14,8 +14,6 @@ export function assignErrors(errors) {
 
 export function handleErrors(data) {
   const toReturn = data.errors ? keysToCamel(assignErrors(data.errors)) : {}
-  console.log(data.errors);
-  console.log(toReturn);
 
   if (data.hasOwnProperty("response_status")) {
     let status = data.response_status
