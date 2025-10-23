@@ -100,4 +100,13 @@ export default [
             }
         },
     },
+    {
+        path: "generic-login",
+        name: "GenericLogin",
+        meta: {
+            title: "auth.login.page_title",
+            description: "auth.login.page_description",
+        },
+        component: () => import("@views/Pages/Auth/GenericLogin/Login.vue"),
+    },
 ]

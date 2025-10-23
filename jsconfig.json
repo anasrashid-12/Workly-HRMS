@@ -1,0 +1,48 @@
+{
+  "compilerOptions": {
+    "ignoreDeprecations": "6.0",
+    "baseUrl": ".",
+    "paths": {
+      "@/*": [
+        "resources/*"
+      ],
+      "@sass/*": [
+        "resources/sass/*"
+      ],
+      "@var/*": [
+        "resources/var/*"
+      ],
+      "@plugins/*": [
+        "resources/plugins/*"
+      ],
+      "@js/*": [
+        "resources/js/*"
+      ],
+      "@repositories/*": [
+        "resources/js/repositories/*"
+      ],
+      "@core/*": [
+        "resources/js/core/*"
+      ],
+      "@routes/*": [
+        "resources/js/routes/*"
+      ],
+      "@stores/*": [
+        "resources/js/stores/*"
+      ],
+      "@services/*": [
+        "resources/js/services/*"
+      ],
+      "@views/*": [
+        "resources/js/views/*"
+      ],
+      "@vendor/*": [
+        "vendor/*"
+      ]
+    }
+  },
+  "exclude": [
+    "node_modules",
+    "dist"
+  ]
+}
