@@ -46,7 +46,7 @@ const formErrors = getFormErrors(initUrl)
 
 const initForm = {
   email: "",
-  domain: "tenant1",
+  domain: "",
   otp: null,
 }
 

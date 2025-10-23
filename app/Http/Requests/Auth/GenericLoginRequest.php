@@ -22,9 +22,16 @@ class GenericLoginRequest extends FormRequest
   public function rules(): array
   {
     return [
-      'domain'    => 'required|string',
+      'domain'    => 'required|string|regex:/^[a-z0-9]([a-z0-9-]*[a-z0-9])?$/',
       'email'     => 'required|email',
       'otp'       => 'nullable',
+    ];
+  }
+
+  public function messages(): array
+  {
+    return [
+      'domain.regex' => 'The subdomain format is invalid. Only input "mycompany" of "https://mycompany.worklyos.com"',
     ];
   }
 }
