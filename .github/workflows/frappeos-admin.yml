@@ -21,8 +21,11 @@ jobs:
             cd /var/www/html/frappeos/frappeos.com || exit 1
             git fetch origin main
             git reset --hard origin/main
+
             composer install --no-interaction --prefer-dist --ignore-platform-reqs
             php artisan optimize:clear
             npm ci
             npm run prod
-            chmod -R 777 storage bootstrap/cache
+            
+            # Laravel directory permissions
+            chmod -R 775 storage bootstrap/cache
