@@ -28,4 +28,4 @@ jobs:
             npm run prod
             
             # Laravel directory permissions
-            chmod -R 775 storage bootstrap/cache
+            # chmod -R 775 storage bootstrap/cache
