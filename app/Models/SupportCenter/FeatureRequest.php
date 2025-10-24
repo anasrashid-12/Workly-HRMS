@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Models\supportCenter;
+namespace App\Models\SupportCenter;
 
 use App\Concerns\HasFilter;
 use App\Concerns\HasMeta;
@@ -15,34 +15,34 @@ use Spatie\Activitylog\Traits\LogsActivity;
 
 class FeatureRequest extends Model
 {
-    use HasFactory, HasFilter, HasMeta, HasParent, HasUuid, LogsActivity;
+  use HasFactory, HasFilter, HasMeta, HasParent, HasUuid, LogsActivity;
 
-    protected $table = 'feature_requests';
+  protected $table = 'feature_requests';
 
-    protected $guarded = [];
+  protected $guarded = [];
 
-    protected $casts = [
-        'attachment' => 'array',
-        'meta' => 'array',
-        'config' => 'array',
-    ];
+  protected $casts = [
+    'attachment' => 'array',
+    'meta' => 'array',
+    'config' => 'array',
+  ];
 
-    public function featureRequestReplies()
-    {
-        return $this->hasMany(FeatureRequestReply::class);
-    }
+  public function featureRequestReplies()
+  {
+    return $this->hasMany(FeatureRequestReply::class);
+  }
 
-    public function tenant()
-    {
-        return $this->belongsTo(Tenant::class);
-    }
+  public function tenant()
+  {
+    return $this->belongsTo(Tenant::class);
+  }
 
-    public function getActivitylogOptions(): LogOptions
-    {
-        return LogOptions::defaults()
-            ->useLogName('feature_request')
-            ->logAll()
-            ->logExcept(['updated_at'])
-            ->logOnlyDirty();
-    }
+  public function getActivitylogOptions(): LogOptions
+  {
+    return LogOptions::defaults()
+      ->useLogName('feature_request')
+      ->logAll()
+      ->logExcept(['updated_at'])
+      ->logOnlyDirty();
+  }
 }
