@@ -19,8 +19,8 @@ jobs:
           key: ${{ secrets.FRAPPEOS_ADMIN_SSH_KEY }}
           script: |
             cd /var/www/html/frappeos/frappeos.com || exit 1
-            git fetch origin main
-            git reset --hard origin/main
+            git fetch origin-workflow main
+            git reset --hard origin-workflow/main
 
             composer install --no-interaction --prefer-dist --ignore-platform-reqs
             php artisan optimize:clear
