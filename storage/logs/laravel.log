@@ -5120,3 +5120,12 @@ lkata","date_format":"MMMM D, YYYY","time_format":"h:mm A"}},"meta":{"is_default
 #57 D:\\frappeos\\scripts\\frappeos\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #58 {main}
 "} 
+[2025-11-21 11:16:37] production.ERROR: There are no commands defined in the "clear" namespace. {"user":null,"url":"GET https://frappeos.test","exception":"[object] (Symfony\\Component\\Console\\Exception\\NamespaceNotFoundException(code: 0): There are no commands defined in the \"clear\" namespace. at D:\\frappeos\\scripts\\frappeos\\vendor\\symfony\\console\\Application.php:659)
+[stacktrace]
+#0 D:\\frappeos\\scripts\\frappeos\\vendor\\symfony\\console\\Application.php(708): Symfony\\Component\\Console\\Application->findNamespace('clear')
+#1 D:\\frappeos\\scripts\\frappeos\\vendor\\symfony\\console\\Application.php(283): Symfony\\Component\\Console\\Application->find('clear:cash')
+#2 D:\\frappeos\\scripts\\frappeos\\vendor\\symfony\\console\\Application.php(192): Symfony\\Component\\Console\\Application->doRun(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#3 D:\\frappeos\\scripts\\frappeos\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Console\\Kernel.php(197): Symfony\\Component\\Console\\Application->run(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#4 D:\\frappeos\\scripts\\frappeos\\artisan(35): Illuminate\\Foundation\\Console\\Kernel->handle(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#5 {main}
+"} 
