@@ -66,6 +66,10 @@ class PlanService
                 'label' => __('plan.modules.support_center'),
                 'value' => 'supportCenter',
             ],
+            [
+                'label' => __('plan.modules.expense'),
+                'value' => 'expense',
+            ],
         ];
 
         return compact('modules');
