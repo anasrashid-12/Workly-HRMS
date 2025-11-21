@@ -17,6 +17,7 @@ Route::apiResource('plans', PlanController::class);
 
 Route::get('tenants/pre-requisite', [TenantController::class, 'preRequisite'])->name('tenant.preRequisite');
 Route::post('tenants/{tenant}/record', [TenantActionController::class, 'updateRecord'])->name('tenant.record');
+Route::post('tenants/{tenant}/status', [TenantActionController::class, 'updateStatus'])->name('tenant.status');
 Route::apiResource('tenants', TenantController::class);
 
 Route::get('subscriptions/pre-requisite', [SubscriptionController::class, 'preRequisite'])->name('subscription.preRequisite');

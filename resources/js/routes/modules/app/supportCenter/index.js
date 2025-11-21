@@ -7,7 +7,7 @@ export default [
     name: 'SupportCenter',
     redirect: { name: 'FeatureRequest' },
     meta: {
-      moduleName: 'support_center',
+      moduleName: 'supportCenter',
       label: 'supportCenter.support_center',
       icon: 'fa-solid fa-circle-info',
       permissions: ['feature-request:read','contact-support:read'],

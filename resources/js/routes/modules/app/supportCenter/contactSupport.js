@@ -29,6 +29,7 @@ export default [
         meta: {
           trans: 'global.detail',
           label: 'supportCenter.contact.contact_support',
+          permissions: ["contact-support:read"],
         },
         component: () => import('@views/Pages/SupportCenter/ContactSupport/Show.vue'),
       },

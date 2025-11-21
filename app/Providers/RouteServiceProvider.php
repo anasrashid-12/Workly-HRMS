@@ -40,7 +40,7 @@ class RouteServiceProvider extends ServiceProvider
         $this->configureRateLimiting();
 
         $this->routes(function () {
-            Route::prefix('api'.self::VERSION_PATH)->group(function () {
+            Route::prefix('api' . self::VERSION_PATH)->group(function () {
                 Route::middleware(['api', 'user.config'])
                     // ->namespace($this->namespace)
                     ->group(base_path('routes/api.php'));
