@@ -19,6 +19,7 @@ return [
         'custom_field' => 'Custom Field',
         'utility' => 'Utility',
         'support_center' => 'Support Center',
+        'expense' => 'Expense',
     ],
     'props' => [
         'name' => 'Name',
