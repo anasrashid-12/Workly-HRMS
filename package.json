@@ -25,7 +25,7 @@
     "@vue/compiler-sfc": "^3.5.16",
     "acorn": "^8.15.0",
     "autoprefixer": "^10.4.21",
-    "axios": "^1.10.0",
+    "axios": "^1.13.5",
     "eslint": "^9.38.0",
     "eslint-plugin-vue": "^10.5.1",
     "laravel-echo": "^2.1.5",
